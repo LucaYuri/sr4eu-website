@@ -1,0 +1,72 @@
+[
+ {
+  "abbr": "HVL",
+  "name": "Western Norway University of Applied Sciences",
+  "country": "Norway",
+  "logo": "logo-western-norway-university-of-applied-sciences.png",
+  "url": "/institutes/hvl/"
+ },
+ {
+  "abbr": "UU",
+  "name": "Utrecht University",
+  "country": "Netherlands",
+  "logo": "logo-utrecht-university.png",
+  "url": "/institutes/uu/"
+ },
+ {
+  "abbr": "LSE",
+  "name": "The London School of Economics and Political Science",
+  "country": "United Kingdom",
+  "logo": "logo-london-school-of-economics.png",
+  "url": "/institutes/lse/"
+ },
+ {
+  "abbr": "UW",
+  "name": "University of Warsaw",
+  "country": "Poland",
+  "logo": "logo-university-of-warsaw.png",
+  "url": "/institutes/uw/"
+ },
+ {
+  "abbr": "BOKU",
+  "name": "BOKU University Vienna",
+  "country": "Austria",
+  "logo": "logo-boku-university.png",
+  "url": "/institutes/boku/"
+ },
+ {
+  "abbr": "UOC",
+  "name": "University of Crete",
+  "country": "Greece",
+  "logo": "logo-university-of-crete.png",
+  "url": "/institutes/fhnw/"
+ },
+ {
+  "abbr": "BFI",
+  "name": "BFI Vienna",
+  "country": "Austria",
+  "logo": "logo-bfi-wien.png",
+  "url": "/institutes/bfi/"
+ },
+ {
+  "abbr": "FHNW",
+  "name": "University of Applied Sciences and Arts Northwestern Switzerland",
+  "country": "Switzerland",
+  "logo": "logo-fhnw-northwestern-switzerland.png",
+  "url": "/institutes/fhnw-institute/"
+ },
+ {
+  "abbr": "SPL",
+  "name": "Simplon à Montreuil",
+  "country": "France",
+  "logo": "logo-simplon.png",
+  "url": "/institutes/spl/"
+ },
+ {
+  "abbr": "MOP",
+  "name": "Municipality of Platanias",
+  "country": "Greece",
+  "logo": "logo-municipality-of-platanias.png",
+  "url": "/institutes/mop/"
+ }
+]

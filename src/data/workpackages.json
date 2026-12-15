@@ -1,0 +1,116 @@
+[
+ {
+  "no": 1,
+  "title": "Twin transition conceptual framework",
+  "lead": "Utrecht University (UU)",
+  "lead_url": "https://www.uu.nl/en",
+  "text": "WP1 builds a comprehensive knowledge base on the green and digital transitions and their interrelations, focusing on skills and jobs. It classifies European regions and sectors by transition capacity, identifies jobs and skills driving or affected by these changes, and develops a twin transition and job skill matrix. By creating skill resilience indicators and a conceptual framework with stakeholder input, it supports pathways for resilient, future-proof labour markets.",
+  "docs": [
+   [
+    "D1.2 – Twin Transition Matrix in EU Regions",
+    "/docs/d1-1-v1-0.pdf"
+   ],
+   [
+    "D1.3 – Job Skills Matrix",
+    "/docs/d-7-1-decp-skillresilience4eu.pdf"
+   ],
+   [
+    "D1.4 – Twin transition conceptual framework",
+    "/docs/d1-4-conceptual-framework-v1-0.pdf"
+   ]
+  ]
+ },
+ {
+  "no": 2,
+  "title": "European labour market resilience management",
+  "lead": "London School of Economics (LSE)",
+  "lead_url": "https://www.lse.ac.uk/canada-blanch",
+  "text": "WP2 investigates how the twin transition, alongside other drivers of change, shapes job creation, destruction and sectoral shifts across regions. It identifies and develops indicators to monitor transition pathways, highlights groups and places at risk of being left behind, and examines their responses to reskilling and upskilling. The results provide evidence-based recommendations for tracking economic transitions and supporting inclusive, resilient labour markets.",
+  "docs": [
+   [
+    "D2.1 – Indicators for transition pathways",
+    "/docs/deliverable-2-1-indicators-for-transition-pathways-v1-0.pdf"
+   ],
+   [
+    "D2.2 – Identification of left-behind groups and places",
+    "/docs/d2-2-identification-of-left-behind-groups-and-places-v1-0.pdf"
+   ]
+  ]
+ },
+ {
+  "no": 3,
+  "title": "Labour markets in transition",
+  "lead": "University of Warsaw (UW)",
+  "lead_url": "https://en.uw.edu.pl/",
+  "text": "WP3 investigates how European labour markets adapt to the twin transition, focusing on resilience mechanisms, social inclusion and exclusion dynamics, and emerging challenges. Its principal undertaking is to coordinate case studies across five sectors: tourism, food, agriculture, transportation and energy. Each case covers at least two regions, enabling comparative analyses that capture variations in geographic, institutional and socio-economic contexts.",
+  "docs": [
+   [
+    "D3.1 – Case Study Planning",
+    "/docs/d-3-1-case-study-planning-1-0.pdf"
+   ]
+  ]
+ },
+ {
+  "no": 4,
+  "title": "Institutions in transition",
+  "lead": "BOKU University Vienna",
+  "lead_url": "https://boku.ac.at/en",
+  "text": "WP4 analyses how the institutional contexts of labour markets – the rules and norms shaping collaboration among actors – are evolving in response to global trends such as digitalisation and the green transition. At the same time it explores how regional actors actively shape these contexts to ensure a socially inclusive and fair transformation. The insights feed into interactive stakeholder workshops that identify governance challenges and opportunities and develop concrete recommendations for institutional adjustments.",
+  "docs": [
+   [
+    "D4.1 – Transition topology and narrative descriptions",
+    "/docs/deliverable-4-1-transition-topology-and-narrative-descriptions-v1-0.pdf"
+   ],
+   [
+    "D4.2 – Patterns of institutional dynamics",
+    "/docs/deliverable-d4-2-identification-of-patterns-of-institutional-dynamics-v1-0.pdf"
+   ]
+  ]
+ },
+ {
+  "no": 5,
+  "title": "European labour market resilience management",
+  "lead": "University of Crete (UOC)",
+  "lead_url": "https://economics.soc.uoc.gr/en",
+  "text": "WP5 brings together the data collected in WP1 to WP4, extends it with new datasets and analyses it qualitatively. It maps existing policies relevant to the twin transition for labour markets and for skilling, reskilling and upskilling, and evaluates them in terms of cost efficiency and social inclusion. It then integrates the results of the case studies and stakeholder consultation and updates the twin transition conceptual framework. The key deliverable is a report on European labour market resilience management for the twin transition.",
+  "docs": [
+   [
+    "D5.1 – Policy mapping and analysis",
+    "/docs/d5-1-policy-mapping-and-analysis-v1-0.pdf"
+   ]
+  ]
+ },
+ {
+  "no": 6,
+  "title": "Skills’ resilience",
+  "lead": "BFI Vienna",
+  "lead_url": "https://www.bfi.wien/",
+  "text": "WP6 maps and evaluates upskilling and reskilling programmes within lifelong learning and vocational education and training, focusing on their effectiveness in the twin transition. It analyses cost-effectiveness and the inclusion of left-behind groups while identifying best practices for designing impactful skilling initiatives. A key output is a skill self-assessment tool that strengthens labour market integration, resilience and social inclusion.",
+  "docs": []
+ },
+ {
+  "no": 7,
+  "title": "Outreach, engagement and impact",
+  "lead": "FHNW Northwestern Switzerland",
+  "lead_url": "https://www.fhnw.ch/de",
+  "text": "WP7 develops and updates the Dissemination, Exploitation and Communication Plan, ensuring effective outreach and engagement throughout the project. It manages the communication channels, tailors and shares outputs for diverse stakeholders, and fosters knowledge exchange with related EU projects. By establishing an exploitation roadmap it secures long-term use of the results beyond the project’s lifetime.",
+  "docs": [
+   [
+    "D7.1 – Outreach, engagement and impact",
+    "/docs/d-7-1-decp-skillresilience4eu.pdf"
+   ],
+   [
+    "D7.2 – Communication, Stakeholder Engagement and Policy Outreach Report",
+    "/docs/d7-2-skill-resilience-interim-report.pdf"
+   ]
+  ]
+ },
+ {
+  "no": 8,
+  "title": "Project management and coordination",
+  "lead": "Western Norway University of Applied Sciences (HVL)",
+  "lead_url": "https://www.hvl.no/en/",
+  "text": "WP8 ensures the effective and timely delivery of the project by providing administrative, financial, contractual and managerial support. It establishes a management structure with clear procedures, including the General Assembly and the Executive Board, to oversee progress and decision-making. It also ensures full compliance with European Commission requirements, delivering high-quality reporting and accountability throughout the project’s lifetime.",
+  "docs": []
+ }
+]

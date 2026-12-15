@@ -1,0 +1,113 @@
+[
+ {
+  "no": 1,
+  "sector": "Tourism",
+  "regions": [
+   "EL43: Crete (Greece)",
+   "NO0A: Western Norway (Norway)"
+  ],
+  "institutions": [
+   [
+    "UOC",
+    "/institutes/fhnw/"
+   ],
+   [
+    "HVL",
+    "/institutes/hvl/"
+   ]
+  ],
+  "text": "Tourism regions face vulnerabilities from health crises, extreme weather and energy shocks. The green transition drives sustainability, new niches and seasonal shifts, while digitalisation enables remote work and efficiency but reduces labour demand. Challenges include high emissions, waste, limited skills, reliance on seasonal and migrant labour, and gendered impacts. Older, migrant and low-skilled workers risk exclusion, with coastal communities most exposed to climate change."
+ },
+ {
+  "no": 2,
+  "sector": "Food",
+  "regions": [
+   "AT22: Styria (Austria)",
+   "CH05: Eastern Switzerland (Switzerland)",
+   "EL43: Crete (Greece)"
+  ],
+  "institutions": [
+   [
+    "BOKU",
+    "/institutes/boku/"
+   ],
+   [
+    "FHNW",
+    "/institutes/fhnw-institute/"
+   ],
+   [
+    "UOC",
+    "/institutes/fhnw/"
+   ]
+  ],
+  "text": "The food sector faces rising energy and raw material costs, inflation-driven price sensitivity and high emissions across production, processing and distribution. Untapped synergies include traceability, robotics and energy optimisation. Key challenges involve water management, digitalisation, automation and labour shifts, risking exclusion of low-skilled, older, seasonal and newcomer workers, while small firms face financial and cybersecurity barriers in adapting to change."
+ },
+ {
+  "no": 3,
+  "sector": "Agriculture",
+  "regions": [
+   "RO21: Nord-Est Romania (Romania)",
+   "AT22: Styria (Austria)"
+  ],
+  "institutions": [
+   [
+    "LSE",
+    "/institutes/lse/"
+   ],
+   [
+    "BOKU",
+    "/institutes/boku/"
+   ],
+   [
+    "HVL",
+    "/institutes/hvl/"
+   ]
+  ],
+  "text": "Agriculture faces pressures from rising energy costs, extreme weather, stricter regulations, supply chain shifts and migration. Sustainable, precision and climate-resilient practices are promoted, yet emissions, land-use change and waste remain challenges. Digitalisation demands new skills, while smallholders, older farmers and manual workers risk exclusion. Data from statistics, associations and interviews help assess needs, with gender aspects adding complexity to skills and labour resilience."
+ },
+ {
+  "no": 4,
+  "sector": "Transportation",
+  "regions": [
+   "EL43: Crete (Greece)",
+   "NO0A: Western Norway (Norway)",
+   "CH03: Northwestern Switzerland (Switzerland)"
+  ],
+  "institutions": [
+   [
+    "FHNW",
+    "/institutes/fhnw-institute/"
+   ],
+   [
+    "UOC",
+    "/institutes/fhnw/"
+   ]
+  ],
+  "text": "Transport faces rising energy costs, inflation-driven price sensitivity, stricter environmental rules and supply chain shifts. The green transition brings biofuels, decarbonisation and eco-design; the digital transition drives automation, IoT, AI and smart logistics. Transport emits a quarter of EU greenhouse gases. The transition demands new technical, digital and engineering skills, while migrants, low-skilled and older workers risk exclusion without reskilling support."
+ },
+ {
+  "no": 5,
+  "sector": "Energy",
+  "sector_sub": "including cybersecurity and emerging sectors",
+  "regions": [
+   "PL71: Łódzkie (Poland)",
+   "NO0A: Western Norway (Norway)",
+   "NL33: Zuid-Holland (Netherlands)"
+  ],
+  "institutions": [
+   [
+    "UU",
+    "/institutes/uu/"
+   ],
+   [
+    "HVL",
+    "/institutes/hvl/"
+   ],
+   [
+    "UW",
+    "/institutes/uw/"
+   ]
+  ],
+  "text": "Europe’s energy transition faces rising costs, energy poverty and cyber risks while driving renewables, electrification and efficiency. Traditional firms shift to green segments, with hydrogen and clean energy jobs growing. Yet worker and skill shortages persist, especially in digital, cybersecurity and engineering roles. More than half of the workforce needs vocational training. Reskilling is vital for fossil fuel workers, rural communities and older low-skilled employees to ensure a just transition."
+ }
+]

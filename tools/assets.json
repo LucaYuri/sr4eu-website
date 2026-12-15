@@ -1,0 +1,392 @@
+{
+ "images": {
+  "favicon": {
+   "file": "favicon.png",
+   "widths": []
+  },
+  "icon-webclip": {
+   "file": "icon-webclip.png",
+   "widths": []
+  },
+  "infographic-skill-resilience-pillars": {
+   "file": "infographic-skill-resilience-pillars.webp",
+   "widths": [
+    1200
+   ]
+  },
+  "logo-funded-by-the-eu-white": {
+   "file": "logo-funded-by-the-eu-white.webp",
+   "widths": [
+    200,
+    400
+   ]
+  },
+  "portrait-alexandra-sandu": {
+   "file": "portrait-alexandra-sandu.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-andreas-panagopolus": {
+   "file": "portrait-andreas-panagopolus.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-andres-rodrigzez": {
+   "file": "portrait-andres-rodrigzez.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-antonis-proestakis": {
+   "file": "portrait-antonis-proestakis.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-benjamin-cornejo": {
+   "file": "portrait-benjamin-cornejo.webp",
+   "widths": [
+    400,
+    800
+   ]
+  },
+  "portrait-birte-uhlhorn": {
+   "file": "portrait-birte-uhlhorn.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-chariton-mpompolakis": {
+   "file": "portrait-chariton-mpompolakis.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-deyu-li": {
+   "file": "portrait-deyu-li.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-eva-petraki": {
+   "file": "portrait-eva-petraki.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-gesa-pflitsch-1": {
+   "file": "portrait-gesa-pflitsch-1.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-gesa-pflitsch-2": {
+   "file": "portrait-gesa-pflitsch-2.webp",
+   "widths": [
+    400,
+    800
+   ]
+  },
+  "portrait-hanna-klein": {
+   "file": "portrait-hanna-klein.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-ioannis-malandrakis-mayor": {
+   "file": "portrait-ioannis-malandrakis-mayor.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-justyna-szczepanik": {
+   "file": "portrait-justyna-szczepanik.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-klimczuk-kochanska-1": {
+   "file": "portrait-klimczuk-kochanska-1.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-klimczuk-kochanska-2": {
+   "file": "portrait-klimczuk-kochanska-2.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-klimczuk-kochanska-3": {
+   "file": "portrait-klimczuk-kochanska-3.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-lars-coenen": {
+   "file": "portrait-lars-coenen.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-magdalena-marczweska": {
+   "file": "portrait-magdalena-marczweska.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-maria-tsouri": {
+   "file": "portrait-maria-tsouri.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-markos-malandrakis": {
+   "file": "portrait-markos-malandrakis.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-marthe-vaagen": {
+   "file": "portrait-marthe-vaagen.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-meike-jungnickel": {
+   "file": "portrait-meike-jungnickel.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-nicolai": {
+   "file": "portrait-nicolai.webp",
+   "widths": [
+    400,
+    800
+   ]
+  },
+  "portrait-nicolaj-van-der-meulen": {
+   "file": "portrait-nicolaj-van-der-meulen.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-nikos-kiriakakis": {
+   "file": "portrait-nikos-kiriakakis.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-nora-baekkelund": {
+   "file": "portrait-nora-baekkelund.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-olga-mpertsoulaki": {
+   "file": "portrait-olga-mpertsoulaki.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-panagiotis-skartados-alt": {
+   "file": "portrait-panagiotis-skartados-alt.webp",
+   "widths": [
+    400,
+    800
+   ]
+  },
+  "portrait-panagiotis-skartados-blue-1": {
+   "file": "portrait-panagiotis-skartados-blue-1.webp",
+   "widths": [
+    400,
+    800
+   ]
+  },
+  "portrait-panagiotis-skartados-blue-2": {
+   "file": "portrait-panagiotis-skartados-blue-2.webp",
+   "widths": [
+    400,
+    800
+   ]
+  },
+  "portrait-panagiotis-skartados": {
+   "file": "portrait-panagiotis-skartados.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-peter-zauner": {
+   "file": "portrait-peter-zauner.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-philipp-matuzzi": {
+   "file": "portrait-philipp-matuzzi.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-placeholder-dark": {
+   "file": "portrait-placeholder-dark.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-placeholder-light": {
+   "file": "portrait-placeholder-light.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-ridvan-cinar": {
+   "file": "portrait-ridvan-cinar.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-ron-boschma": {
+   "file": "portrait-ron-boschma.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-silvan-borer": {
+   "file": "portrait-silvan-borer.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-simon-norheim-colclough": {
+   "file": "portrait-simon-norheim-colclough.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-t-nikolaou": {
+   "file": "portrait-t-nikolaou.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-tina-haisch": {
+   "file": "portrait-tina-haisch.webp",
+   "widths": [
+    400,
+    800
+   ]
+  },
+  "portrait-ulla-sever": {
+   "file": "portrait-ulla-sever.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  },
+  "portrait-verena-radinger": {
+   "file": "portrait-verena-radinger.webp",
+   "widths": [
+    400,
+    800,
+    1200
+   ]
+  }
+ },
+ "docs": {
+  "D.3.1_Case_Study_Planning_1.0.pdf": "d-3-1-case-study-planning-1-0.pdf",
+  "D.7.1_DECP_SkillResilience4EU.pdf": "d-7-1-decp-skillresilience4eu.pdf",
+  "D.8.3_DMP_SkillResilience4EU.pdf": "d-8-3-dmp-skillresilience4eu.pdf",
+  "D1.1_v1.0.pdf": "d1-1-v1-0.pdf",
+  "D1.2_SkillResilience4EU_Twin_transition_matrix_V1.0.pdf": "d1-2-skillresilience4eu-twin-transition-matrix-v1-0.pdf",
+  "D1.3_Job_Skills_Matrix_V.1.0.pdf": "d1-3-job-skills-matrix-v-1-0.pdf",
+  "D1.4_Conceptual_Framework_V1.0.pdf": "d1-4-conceptual-framework-v1-0.pdf",
+  "D2.2  Identification of left-behind groups and places V1.0.pdf": "d2-2-identification-of-left-behind-groups-and-places-v1-0.pdf",
+  "D5.1_Policy_mapping_and_analysis_V1.0.pdf": "d5-1-policy-mapping-and-analysis-v1-0.pdf",
+  "D7.2 Skill Resilience Interim Report.pdf": "d7-2-skill-resilience-interim-report.pdf",
+  "D8.1_SkillResilience4EU_Kick-off Report.pdf": "d8-1-skillresilience4eu-kick-off-report.pdf",
+  "Deliverable 2.1_Indicators for transition pathways_v1.0.pdf": "deliverable-2-1-indicators-for-transition-pathways-v1-0.pdf",
+  "Deliverable 4.1_Transition topology and narrative descriptions_V1.0.pdf": "deliverable-4-1-transition-topology-and-narrative-descriptions-v1-0.pdf",
+  "Deliverable D4.2_Identification of patterns of Institutional Dynamics_V1.0.pdf": "deliverable-d4-2-identification-of-patterns-of-institutional-dynamics-v1-0.pdf",
+  "Deliverable D8.2 - SkillResilience4EU -Project Handbook .pdf": "deliverable-d8-2-skillresilience4eu-project-handbook.pdf",
+  "Focus Group Presentation_Vulkanland_Food_17.09.26.pdf": "focus-group-presentation-vulkanland-food-17-09-26.pdf",
+  "Legend_Agriculture_Styria_Website.docx": "legend-agriculture-styria-website.docx",
+  "Legend_Food_Vulkanland_Website.docx": "legend-food-vulkanland-website.docx",
+  "Test PDF Embed.pdf": "test-pdf-embed.pdf",
+  "pdf_example.pdf": "pdf-example.pdf"
+ }
+}

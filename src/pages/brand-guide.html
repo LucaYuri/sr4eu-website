@@ -1,0 +1,780 @@
+<style>
+/* Der Brand Guide benutzt das System, das er beschreibt: Kopf, Fuss,
+   Hintergrund, Raster und Grade kommen aus sr4eu.css. Hier steht nur,
+   was es sonst nirgends gibt. Alles steht mittig und mit viel Luft. */
+.guide { text-align: center; }
+.guide .section-title,
+.guide .body-text,
+.guide .subtitle { margin-inline: auto; }
+.guide .body-text { max-width: 54ch; }
+.guide-lede { max-width: 46ch; margin-top: clamp(1.5rem, 3vh, 2.5rem); }
+.guide-hero { padding-top: clamp(3rem, 10vh, 7rem); }
+.guide-hero .hero-head { max-width: 22ch; margin-inline: auto; text-wrap: balance; }
+.guide-toc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem clamp(1.5rem, 3vw, 2.75rem);
+  margin-top: clamp(2.5rem, 5vh, 4rem);
+}
+.guide-toc a { text-decoration: underline; text-underline-offset: .22em; }
+.guide-toc a:hover { color: var(--ink); }
+.guide-section { padding-block: clamp(2rem, 5vh, 4rem); }
+.guide-note { margin-top: clamp(1.5rem, 3vh, 2.5rem); color: var(--ink-muted); }
+.guide-note a { text-decoration: underline; text-underline-offset: .22em; }
+
+/* Farbe */
+.guide-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin-top: clamp(2rem, 4vh, 3rem);
+}
+.guide-swatch {
+  display: grid;
+  place-items: center;
+  height: clamp(7rem, 14vh, 11rem);
+  font-family: var(--font);
+  font-weight: var(--w-bold);
+}
+.guide-swatch--blue { background: var(--bg); color: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.guide-swatch--white { background: #fff; color: var(--bg); }
+.guide-ratio {
+  display: flex;
+  height: clamp(5rem, 10vh, 8rem);
+  margin-top: var(--grid-gap);
+}
+.guide-ratio > span {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  padding-bottom: .6rem;
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  font-weight: var(--w-bold);
+}
+
+/* Typografie - als einziger Abschnitt linksbuendig: Schrift zeigt man
+   an der Kante, an der sie auch gesetzt wird. */
+.guide-type {
+  display: grid;
+  gap: clamp(2.5rem, 6vh, 5rem);
+  margin: clamp(2rem, 4vh, 3rem) auto 0;
+  max-width: 62ch;
+  text-align: left;
+}
+.guide-grade {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  align-items: start;
+}
+.guide-grade-label {
+  grid-column: span 1;
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+.guide-sample { grid-column: span 3; max-width: none; }
+.guide-sample--body { font-family: var(--font-body); font-size: var(--fs-body); font-weight: var(--w-body); line-height: 1.6; }
+@media (max-width: 1100px) {
+  .guide-grade-label, .guide-sample { grid-column: 1 / -1; }
+}
+
+/* Streifenboxen */
+.guide-tiles {
+  display: grid;
+  /* Die beiden Beispiele stehen untereinander - so liegt das eine
+     direkt unter dem anderen und der Unterschied ist zu sehen. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+  /* Die Vorschau nimmt das eingestellte Verhaeltnis an und bleibt
+     trotzdem im Blickfeld. */
+  max-width: 34rem;
+  margin: clamp(2rem, 4vh, 3rem) auto 0;
+  text-align: left;
+}
+.guide-tile {
+  position: relative;
+  min-height: clamp(12rem, 24vh, 17rem);
+  padding: clamp(1.13rem, 1.62vw, 1.8rem) clamp(1.35rem, 2.16vw, 2.48rem);
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+.guide-tile > *:not(.stripes) { position: relative; z-index: 1; }
+.guide-tile p { font-size: var(--fs-small); }
+.guide-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: clamp(1.5rem, 3vh, 2.5rem); }
+
+/* Karte */
+.guide-map {
+  color: rgba(255, 255, 255, .184);
+  max-width: 30rem;
+  margin: clamp(2rem, 4vh, 3rem) auto 0;
+}
+.guide-map .map-svg { width: 100%; height: auto; }
+
+/* Shader */
+.guide-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-width: 52rem;
+  margin: clamp(2rem, 4vh, 3rem) auto 0;
+  background: var(--deep);
+  overflow: hidden;
+}
+.guide-stage canvas { display: block; width: 100%; height: 100%; }
+
+/* Das Raster, sichtbar: vier Spalten und die Aufteilungen, die
+   vorkommen. Es ist dasselbe Raster wie auf jeder Seite, es bricht
+   darum an denselben Breiten um. */
+.guide-grid-demo {
+  display: grid;
+  gap: var(--grid-gap);
+  margin: clamp(2rem, 4vh, 3rem) auto clamp(1.5rem, 3vh, 2.5rem);
+  max-width: 52rem;
+}
+.guide-grid-row {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+.guide-grid-row span {
+  display: grid;
+  place-items: center;
+  height: clamp(2.5rem, 5vh, 3.75rem);
+  background: var(--tone-2);
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  font-weight: var(--w-bold);
+  color: var(--ink);
+}
+.guide-grid-row .s2 { grid-column: span 2; }
+.guide-grid-row .s3 { grid-column: span 3; }
+@media (max-width: 1100px) {
+  .guide-grid-row .s3 { grid-column: span 2; }
+}
+@media (max-width: 620px) {
+  .guide-grid-row .s2, .guide-grid-row .s3 { grid-column: span 1; }
+}
+
+/* Schalter an der Karte - nebeneinander, nicht uebereinander wie die
+   Regler am Shader. */
+.guide-controls.guide-toggles label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--ink);
+}
+.guide-controls.guide-toggles input { width: auto; accent-color: #fff; }
+/* Die helle Fassung: dieselbe Karte, nur traegt die Flaeche mehr Weiss. */
+.guide-map--light { color: rgba(255, 255, 255, .38); }
+
+/* Trennlinie als Beispiel */
+.guide-divider { margin: clamp(2rem, 4vh, 3rem) auto 0; max-width: 52rem; }
+
+/* Masse fuer Kachel und Linie: die Vorschau nimmt das Verhaeltnis an,
+   die Datei die Zahlen. */
+.guide-controls.guide-sizes span { align-items: baseline; }
+/* Das Zeichen im Knopf: derselbe Pfeil wie bei den Dokumentlinks. */
+.btn-icon {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Regler am Shader */
+.guide-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: clamp(1.5rem, 3vh, 2.5rem);
+  font-family: var(--font);
+  font-size: var(--fs-small);
+}
+.guide-controls label { display: grid; gap: .35rem; justify-items: center; color: var(--ink-muted); }
+.guide-controls span { display: flex; gap: .5em; }
+.guide-controls output { font-weight: var(--w-bold); color: var(--ink); }
+.guide-controls input { width: clamp(7rem, 12vw, 11rem); accent-color: #fff; }
+
+/* Logos */
+.guide-logos {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin-top: clamp(2rem, 4vh, 3rem);
+}
+.guide-logo { display: grid; gap: .5rem; align-content: start; }
+.guide-logo-links { display: flex; justify-content: center; gap: .9rem; }
+.guide-logo-links .doc-link { font-size: var(--fs-small); }
+
+.guide-logo-plate {
+  display: grid;
+  place-items: center;
+  height: clamp(4.25rem, 6.5vw, 6rem);
+  padding: clamp(.5rem, 1vw, .9rem) clamp(.75rem, 1.4vw, 1.5rem);
+  /* Im Guide steht die Platte deckender als auf der Startseite - hier
+     geht es um die Datei, nicht um die Flaeche. */
+  background: rgba(255, 255, 255, .9);
+  transition: background .25s var(--ease);
+}
+.guide-logo:hover .guide-logo-plate { background: #fff; }
+.guide-logo-plate img { width: auto; height: auto; max-width: 100%; max-height: clamp(3.25rem, 5vw, 4.25rem); object-fit: contain; }
+.guide-logo-name {
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  font-weight: var(--w-bold);
+  color: var(--ink-muted);
+}
+/* Das EU-Logo ist selbst weiss - es steht ohne Platte auf dem Grund. */
+.guide-logo .guide-logo-plate--eu,
+.guide-logo:hover .guide-logo-plate--eu { background: none; }
+.guide-logo-name::before { content: "↓ "; }
+.guide-logo:hover .guide-logo-name { color: var(--ink); }
+</style>
+
+<div class="guide">
+
+<section class="section guide-hero" id="top" data-section>
+  <h1 class="hero-head">Everything SkillResilience4EU is made of.</h1>
+  <p class="body-text guide-lede">Two blues, two typefaces, one texture and one grid. Take the pieces from here and a slide, a poster or a page will look like the project.</p>
+  <nav class="guide-toc" aria-label="Chapters">
+    <a href="#colour">Colour</a>
+    <a href="#type">Type</a>
+    <a href="#texture">Texture</a>
+    <a href="#divider">Divider</a>
+    <a href="#grid">Grid</a>
+    <a href="#map">Map</a>
+    <a href="#logos">Logos</a>
+    <a href="#background">Background</a>
+  </nav>
+</section>
+
+<div class="rule-wide"><span class="stripes" data-stripes="5" data-stripes-mode="live" aria-hidden="true"></span></div>
+
+<section class="section guide-section" id="colour" data-section>
+  <h2 class="section-title">Colour</h2>
+  <p class="body-text">Two blues, white with opacity, nothing else. The ratio shading texture is white on blue in five tones – lighter means narrower.</p>
+  <div class="guide-swatches">
+    <div class="guide-swatch guide-swatch--blue">#00278F</div>
+    <div class="guide-swatch guide-swatch--white">#FFFFFF</div>
+  </div>
+  <div class="guide-ratio" id="guide-ratio" aria-label="Ratio shading texture"></div>
+  <p class="body-text guide-note">The number in each band is the <strong>opacity of the white</strong>. Their widths are 37, 28, 19, 12 and 4 % of the surface – lighter means narrower.</p>
+</section>
+
+<div class="rule-wide"><span class="stripes" data-stripes="5" data-stripes-mode="live" aria-hidden="true"></span></div>
+
+<section class="section guide-section" id="type" data-section>
+  <h2 class="section-title">Type</h2>
+  <p class="body-text">Three grades, nothing in between. Space Grotesk Bold carries the hero line and every heading, IBM Plex Sans Medium the running text.</p>
+  <div class="guide-type">
+    <div class="guide-grade">
+      <p class="guide-grade-label">Hero title<br>Space Grotesk Bold<br>clamp(2.1rem, 4.2vw, 4.6rem)<br>Line height 104 %</p>
+      <p class="hero-head guide-sample">Skill Resilience</p>
+    </div>
+    <div class="guide-grade">
+      <p class="guide-grade-label">Subtitle<br>Space Grotesk Bold<br>clamp(1.8rem, 2.25vw, 2.6rem)<br>Line height 110 %</p>
+      <p class="subtitle guide-sample">Resilience through reskilling and upskilling</p>
+    </div>
+    <div class="guide-grade">
+      <p class="guide-grade-label">Body<br>IBM Plex Sans Medium<br>clamp(1.15rem, 1.21vw, 1.38rem)<br>Line height 160 %</p>
+      <p class="guide-sample guide-sample--body">Horizon EU research project on resilience skills for the European labour market. The digital and ecological transformation is leading to far-reaching changes.</p>
+    </div>
+  </div>
+  <p class="body-text guide-note">Both faces are free. Get them from Google Fonts:
+    <a href="https://fonts.google.com/specimen/Space+Grotesk" target="_blank" rel="noopener">Space Grotesk</a> and
+    <a href="https://fonts.google.com/specimen/IBM+Plex+Sans" target="_blank" rel="noopener">IBM Plex Sans</a>.</p>
+</section>
+
+<div class="rule-wide"><span class="stripes" data-stripes="5" data-stripes-mode="live" aria-hidden="true"></span></div>
+
+<section class="section guide-section" id="texture" data-section>
+  <h2 class="section-title">Texture</h2>
+  <p class="body-text">Five bands cover a surface completely. Their order is rolled – with two rules: the lightest and therefore narrowest share always sits on the outside, left or right, never in between. And where a lot of text or a logo sits on the surface, it carries only the three weakest shares.</p>
+  <div class="guide-tiles">
+    <div class="guide-tile" id="guide-tile-5">
+      <span class="stripes" data-stripes="5" data-stripes-mode="hover" aria-hidden="true"></span>
+      <p class="wp-no">Five tones</p>
+      <h3 class="wp-title">A card, a logo plate, a divider</h3>
+    </div>
+    <div class="guide-tile" id="guide-tile-3">
+      <span class="stripes" data-stripes="3" data-stripes-mode="hover" aria-hidden="true"></span>
+      <p class="wp-no">Three tones</p>
+      <p>Where a lot of text or a logo sits on the surface the lighter bands would cut through it, so the three weakest shares carry it alone – as behind the partner logos and on the LinkedIn posts.</p>
+    </div>
+  </div>
+  <div class="guide-controls guide-sizes">
+    <label for="tile-w">Width<span><output id="tile-w-o"></output> px</span><input type="range" id="tile-w" value="458" min="80" max="2400" step="2"></label>
+    <label for="tile-h">Height<span><output id="tile-h-o"></output> px</span><input type="range" id="tile-h" value="409" min="80" max="2400" step="2"></label>
+  </div>
+  <div class="guide-actions">
+    <button type="button" class="btn" id="guide-roll">Roll again</button>
+    <button type="button" class="btn btn--muted" id="guide-svg"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg> SVG</button>
+    <button type="button" class="btn btn--muted" id="guide-png"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg> PNG</button>
+  </div>
+</section>
+
+<section class="section guide-section" id="divider" data-section>
+  <h2 class="section-title">Divider</h2>
+  <p class="body-text">The line between sections is the same texture, four pixels tall. On the site it changes slowly; for print or a slide take it as a still.</p>
+  <div class="rule-wide rule-wide--inline guide-divider" id="guide-divider"><span class="stripes" data-stripes="5" data-stripes-mode="live" aria-hidden="true"></span></div>
+  <div class="guide-controls guide-sizes">
+    <label for="div-w">Width<span><output id="div-w-o"></output> px</span><input type="range" id="div-w" value="1040" min="200" max="4000" step="10"></label>
+    <label for="div-h">Thickness<span><output id="div-h-o"></output> px</span><input type="range" id="div-h" value="4" min="1" max="80" step="1"></label>
+  </div>
+  <div class="guide-actions">
+    <button type="button" class="btn" id="guide-divider-roll">Roll again</button>
+    <button type="button" class="btn btn--muted" id="guide-divider-svg"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg> SVG</button>
+    <button type="button" class="btn btn--muted" id="guide-divider-png"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg> PNG</button>
+  </div>
+</section>
+
+<div class="rule-wide"><span class="stripes" data-stripes="5" data-stripes-mode="live" aria-hidden="true"></span></div>
+
+<section class="section guide-section" id="grid" data-section>
+  <h2 class="section-title">Grid</h2>
+  <p class="body-text">Four equal columns with the same gap on every page – the measure comes from the workpackage cards. Anything narrower than the full width takes whole columns. Below 1100 px there are two columns, below 620 px one.</p>
+  <div class="guide-grid-demo" aria-hidden="true">
+    <div class="guide-grid-row"><span>1</span><span>1</span><span>1</span><span>1</span></div>
+    <div class="guide-grid-row"><span class="s3">3</span><span>1</span></div>
+    <div class="guide-grid-row"><span class="s2">2</span><span class="s2">2</span></div>
+    <div class="guide-grid-row"><span>1</span><span class="s3">3</span></div>
+  </div>
+  <p class="body-text guide-note">Four columns, three plus one, two plus two, one plus three.</p>
+</section>
+
+<div class="rule-wide"><span class="stripes" data-stripes="5" data-stripes-mode="live" aria-hidden="true"></span></div>
+
+<section class="section guide-section" id="map" data-section>
+  <h2 class="section-title">Map</h2>
+  <p class="body-text">Europe as one SVG, the eight partner countries marked. Every marker links to its institute.</p>
+  <div class="guide-map" id="guide-map">{{map}}</div>
+  <div class="guide-controls guide-toggles">
+    <label><input type="checkbox" id="map-light"> Lighter</label>
+    <label><input type="checkbox" id="map-labels" checked> Abbreviations</label>
+  </div>
+  <div class="guide-actions">
+    <button type="button" class="btn" id="guide-map-svg">Download as SVG</button>
+  </div>
+</section>
+
+<div class="rule-wide"><span class="stripes" data-stripes="5" data-stripes-mode="live" aria-hidden="true"></span></div>
+
+<section class="section guide-section" id="logos" data-section>
+  <h2 class="section-title">Logos</h2>
+  <p class="body-text">The ten partner logos in two versions: cut out as PNG with an alpha channel, so they sit on any surface, and with their original white ground.</p>
+  {{logo-downloads}}
+</section>
+
+<div class="rule-wide"><span class="stripes" data-stripes="5" data-stripes-mode="live" aria-hidden="true"></span></div>
+
+<section class="section guide-section" id="background" data-section>
+  <h2 class="section-title">Background</h2>
+  <p class="body-text">The green ribbon behind this page takes a different route on every load and reacts gently to the pointer.</p>
+  <div class="guide-stage"><canvas id="guide-ribbon" aria-label="Ribbon shader"></canvas></div>
+  <div class="guide-actions">
+    <button type="button" class="btn" id="guide-ribbon-roll">New route</button>
+    <button type="button" class="btn btn--muted" id="guide-ribbon-video">Download 20 s loop</button>
+  </div>
+</section>
+
+<div class="rule-wide"><span class="stripes" data-stripes="5" data-stripes-mode="live" aria-hidden="true"></span></div>
+
+<section class="section guide-section" id="stripes" data-section>
+  <h2 class="section-title">Stripe shader</h2>
+  <p class="body-text">The second one puts the ratio shading texture in motion: the five shares breathe around their set value, the lightest stays on the outside. It is built on whole-number tempos, so it loops seamlessly.</p>
+  <div class="guide-stage"><canvas id="guide-stripe" aria-label="Stripe shader"></canvas></div>
+  <div class="guide-controls" id="guide-stripe-controls"></div>
+  <div class="guide-actions">
+    <button type="button" class="btn" id="guide-stripe-roll">Roll again</button>
+    <button type="button" class="btn btn--muted" id="guide-stripe-png"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg> PNG</button>
+    <button type="button" class="btn btn--muted" id="guide-stripe-video"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg> 20 s loop</button>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* --- Farbe: die Leiter der Ratio shading texture --------------------
+     Je Band die Deckkraft als Zahl, die Breite steht in der Zeile
+     darunter - so ist klar, welche Zahl welche ist. */
+  var RATIO = [[18, 37], [25, 28], [37, 19], [45, 12], [65, 4]];
+  var bar = $("guide-ratio");
+  if (bar) {
+    bar.innerHTML = RATIO.map(function (t) {
+      return '<span style="width:' + t[1] + '%;background:rgba(255,255,255,' + (t[0] / 100) + ')">' +
+             t[0] + ' %</span>';
+    }).join("");
+  }
+
+  /* Eine Streifenflaeche als SVG: dieselben Anteile, dieselben Toene,
+     in dem Mass, das daneben eingestellt ist. */
+  function bandSvg(feld, w, h) {
+    var teile = [];
+    Array.prototype.forEach.call(feld.children, function (band) {
+      teile.push('  <rect x="' + (parseFloat(band.style.left) / 100 * w).toFixed(2) +
+                 '" y="0" width="' + (parseFloat(band.style.width) / 100 * w).toFixed(2) +
+                 '" height="' + h + '" fill="#FFFFFF" fill-opacity="' + band.style.opacity + '"/>');
+    });
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h +
+           '" viewBox="0 0 ' + w + ' ' + h + '">\n' + teile.join("\n") + '\n</svg>\n';
+  }
+
+  /* Eine Streifenflaeche als PNG: dieselben Anteile, dieselben Toene,
+     weisse Baender auf durchsichtigem Grund - so liegt die Datei auf
+     jedem Untergrund richtig. */
+  function bandPng(feld, w, h, name) {
+    var cv = document.createElement("canvas");
+    cv.width = Math.round(w);
+    cv.height = Math.round(h);
+    var ctx = cv.getContext("2d");
+    Array.prototype.forEach.call(feld.children, function (band) {
+      ctx.fillStyle = "rgba(255,255,255," + (band.style.opacity || 0) + ")";
+      ctx.fillRect(parseFloat(band.style.left) / 100 * cv.width, 0,
+                   parseFloat(band.style.width) / 100 * cv.width + 1, cv.height);
+    });
+    cv.toBlob(function (blob) { laden(blob, name + ".png"); }, "image/png");
+  }
+
+  /* Neu wuerfeln heisst: neue Reihenfolge, nicht nur neue Anteile. Ohne
+     Kinder legt sr4eu.js die Flaeche beim naechsten Wurf neu an - der
+     hellste Ton wechselt dabei auch die Seite. */
+  function neuWuerfeln(el) {
+    var feld = el && el.querySelector(".stripes");
+    if (!feld) return;
+    feld.innerHTML = "";
+    el.dispatchEvent(new Event("pointerenter"));
+  }
+
+  /* --- Streifenkacheln: wuerfeln und als SVG sichern ------------------- */
+  var tiles = [$("guide-tile-5"), $("guide-tile-3")];
+  function laden(blob, name) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  if ($("guide-roll")) {
+    $("guide-roll").addEventListener("click", function () {
+      tiles.forEach(neuWuerfeln);
+    });
+  }
+  /* Die Vorschau nimmt das eingestellte Verhaeltnis an - so sieht man,
+     was man herunterlaedt. */
+  function mass(id, fallback) {
+    var el = $(id), v = el ? parseFloat(el.value) : NaN;
+    return v > 0 ? v : fallback;
+  }
+  /* Jeder Schieber zeigt seinen Wert daneben. */
+  function anzeige(id) {
+    var el = $(id), o = $(id + "-o");
+    if (el && o) o.value = el.value;
+  }
+  function kachelMass() {
+    var w = mass("tile-w", 458), h = mass("tile-h", 409);
+    anzeige("tile-w"); anzeige("tile-h");
+    tiles.forEach(function (t) { if (t) t.style.aspectRatio = w + " / " + h; });
+  }
+  ["tile-w", "tile-h"].forEach(function (id) {
+    if ($(id)) $(id).addEventListener("input", kachelMass);
+  });
+  kachelMass();
+
+  if ($("guide-svg")) {
+    $("guide-svg").addEventListener("click", function () {
+      var feld = tiles[0] && tiles[0].querySelector(".stripes");
+      if (!feld) return;
+      laden(new Blob([bandSvg(feld, mass("tile-w", 458), mass("tile-h", 409))],
+                     { type: "image/svg+xml" }), "sr4eu-stripes.svg");
+    });
+  }
+  if ($("guide-png")) {
+    $("guide-png").addEventListener("click", function () {
+      var feld = tiles[0] && tiles[0].querySelector(".stripes");
+      if (feld) bandPng(feld, mass("tile-w", 458), mass("tile-h", 409), "sr4eu-stripes");
+    });
+  }
+
+  /* --- Trennlinie als statisches SVG ---------------------------------- */
+  function linieMass() {
+    var el = $("guide-divider");
+    anzeige("div-w"); anzeige("div-h");
+    if (el) el.style.height = mass("div-h", 4) + "px";
+  }
+  ["div-w", "div-h"].forEach(function (id) {
+    if ($(id)) $(id).addEventListener("input", linieMass);
+  });
+  linieMass();
+
+  if ($("guide-divider-roll")) {
+    $("guide-divider-roll").addEventListener("click", function () {
+      neuWuerfeln($("guide-divider"));
+    });
+  }
+  if ($("guide-divider-png")) {
+    $("guide-divider-png").addEventListener("click", function () {
+      var feld = $("guide-divider") && $("guide-divider").querySelector(".stripes");
+      if (feld) bandPng(feld, mass("div-w", 1040), mass("div-h", 4), "sr4eu-divider");
+    });
+  }
+  if ($("guide-divider-svg")) {
+    $("guide-divider-svg").addEventListener("click", function () {
+      var feld = $("guide-divider") && $("guide-divider").querySelector(".stripes");
+      if (!feld) return;
+      laden(new Blob([bandSvg(feld, mass("div-w", 1040), mass("div-h", 4))],
+                     { type: "image/svg+xml" }), "sr4eu-divider.svg");
+    });
+  }
+
+  /* --- Karte: hell oder dunkel, mit oder ohne Kuerzel ------------------
+     Die Kuerzel sind ausgezeichnete Pfade (.white-path), sie lassen sich
+     darum einfach ausblenden. */
+  var mapWrap = $("guide-map");
+  var mapSvg = mapWrap && mapWrap.querySelector("svg");
+  if (mapSvg) {
+    var pfade = mapSvg.querySelectorAll(".white-path");
+    function zeigen() {
+      pfade.forEach(function (p) { p.style.display = $("map-labels").checked ? "" : "none"; });
+      mapWrap.classList.toggle("guide-map--light", $("map-light").checked);
+    }
+    ["map-light", "map-labels"].forEach(function (id) {
+      if ($(id)) $(id).addEventListener("change", zeigen);
+    });
+    zeigen();
+
+    if ($("guide-map-svg")) {
+      $("guide-map-svg").addEventListener("click", function () {
+        var kopie = mapSvg.cloneNode(true);
+        kopie.setAttribute("style", "color:" +
+          ($("map-light").checked ? "rgba(255,255,255,.38)" : "rgba(255,255,255,.184)"));
+        kopie.setAttribute("width", "957.53");
+        kopie.removeAttribute("class");
+        /* Was nicht sichtbar ist, kommt auch nicht in die Datei. */
+        kopie.querySelectorAll('[style*="display: none"]').forEach(function (el) {
+          el.parentNode.removeChild(el);
+        });
+        laden(new Blob([new XMLSerializer().serializeToString(kopie)],
+                       { type: "image/svg+xml" }), "sr4eu-map-europe.svg");
+      });
+    }
+  }
+
+  /* --- Aufnahme: eine Schleife als Video ------------------------------
+     Der Knopf zeichnet die Flaeche in Echtzeit auf. Beide Shader laufen
+     dabei auf einer geschlossenen Schleife, das Ende passt also wieder
+     an den Anfang. */
+  function aufnehmen(canvas, sekunden, name, zeichne, btn, danach) {
+    var typen = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+    var typ = window.MediaRecorder && canvas.captureStream
+      ? typen.filter(function (t) { return MediaRecorder.isTypeSupported(t); })[0] : null;
+    if (!typ) {
+      btn.disabled = true;
+      btn.textContent = "Recording not supported here";
+      return;
+    }
+    var label = btn.textContent;
+    btn.disabled = true;
+    var rec = new MediaRecorder(canvas.captureStream(30),
+                                { mimeType: typ, videoBitsPerSecond: 8000000 });
+    var teile = [];
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) teile.push(e.data); };
+    rec.onstop = function () {
+      laden(new Blob(teile, { type: typ }), name + ".webm");
+      btn.disabled = false;
+      btn.textContent = label;
+      if (danach) danach();
+    };
+    var start = performance.now();
+    rec.start();
+    (function frame(now) {
+      var t = (now - start) / 1000;
+      zeichne(Math.min(t, sekunden));
+      btn.textContent = "Recording " + Math.max(0, Math.ceil(sekunden - t)) + " s";
+      if (t < sekunden) requestAnimationFrame(frame);
+      else rec.stop();
+    })(start);
+  }
+
+  /* --- Bandshader ------------------------------------------------------
+     Dieselben Werte wie der Hintergrund der Website. Fuer die Aufnahme
+     laeuft die Zeit hin und wieder zurueck - so trifft das Ende der
+     Schleife genau auf ihren Anfang. */
+  var rbCanvas = $("guide-ribbon"), rb = null;
+  function ribbonStart() {
+    if (!window.RibbonBG || !rbCanvas) return;
+    if (rb && rb.stop) rb.stop();
+    var pfad = window.SR4EU && window.SR4EU.ribbonPath ? window.SR4EU.ribbonPath() : null;
+    var neu = document.createElement("canvas");
+    neu.id = "guide-ribbon";
+    neu.setAttribute("aria-label", "Ribbon shader");
+    rbCanvas.replaceWith(neu);
+    rbCanvas = neu;
+    rb = window.RibbonBG.init(neu, {
+      background: "#00217d", speed: 0.23, width: 0.97, intensity: 0.39,
+      tones: 0.67, highlights: 1.26, wisps: 1.08, waves: 1.19, twitch: 0.89,
+      fibers: 0.79, texture: 0.28, drift: 0.29, mouse: 0, radius: 0.32,
+      path: pfad, seed: 1 + Math.floor(Math.random() * 999)
+    });
+  }
+  /* ribbon-bg.js und sr4eu.js liegen auf defer, laufen also nach diesem
+     Block - der Shader startet darum erst beim load. */
+  window.addEventListener("load", ribbonStart);
+  if ($("guide-ribbon-roll")) $("guide-ribbon-roll").addEventListener("click", ribbonStart);
+  if ($("guide-ribbon-video")) {
+    $("guide-ribbon-video").addEventListener("click", function () {
+      if (!rb) return;
+      var L = 20, halb = L / 2;
+      rb.stop();
+      aufnehmen(rbCanvas, L, "sr4eu-ribbon-loop", function (t) {
+        /* hin und zurueck: eine geschlossene Schleife ohne Sprung */
+        rb.setTime((t <= halb ? t : L - t) * 1.2);
+      }, this, function () { if (rb && rb.start) rb.start(); });
+    });
+  }
+
+  /* --- Streifenshader --------------------------------------------------
+     Die Ratio shading texture in Bewegung: jeder Anteil atmet um seinen
+     Sollwert, der hellste bleibt aussen. Die Tempi sind ganzzahlige
+     Vielfache der Schleife, sie schliesst sich darum genau.
+
+     Die Regler stellen ein, was man beim Entwerfen braucht: wie viele
+     Zeilen, wie lang die Schleife, wie stark die Anteile atmen und ob
+     alle fuenf Toene mitlaufen oder nur die drei schwaechsten. */
+  var stCanvas = $("guide-stripe");
+  var cfg = { zeilen: 10, dichte: 3, loop: 20, atem: 22, toene: 5 };
+  var orders = [];
+
+  function reihenfolge(n) {
+    var toene = RATIO.slice(0, n), dunkel = toene.slice(0, n - 1), hell = toene[n - 1], i, j, t;
+    for (i = dunkel.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      t = dunkel[i]; dunkel[i] = dunkel[j]; dunkel[j] = t;
+    }
+    /* Regel: der hellste Anteil steht aussen, links oder rechts. */
+    return Math.random() < 0.5 ? [hell].concat(dunkel) : dunkel.concat([hell]);
+  }
+  /* Dichte: wie oft die Tonleiter auf einer Zeile vorkommt. Jede Gruppe
+     wird fuer sich gewuerfelt, der hellste Ton steht also in jeder Gruppe
+     wieder aussen - die Zeile wird dichter, die Grammatik bleibt. */
+  function wuerfeln() {
+    orders = [];
+    for (var r = 0; r < cfg.zeilen; r++) {
+      var zeile = [];
+      for (var g = 0; g < cfg.dichte; g++) zeile = zeile.concat(reihenfolge(cfg.toene));
+      orders.push(zeile);
+    }
+  }
+  wuerfeln();
+
+  var letzteZeit = 0;
+  function stripeDraw(t) {
+    if (!stCanvas) return;
+    letzteZeit = t;
+    zeichneAuf(stCanvas.getContext("2d"), stCanvas.width, stCanvas.height, t);
+  }
+  function zeichneAuf(ctx, w, h, t) {
+    ctx.fillStyle = "#00217d";
+    ctx.fillRect(0, 0, w, h);
+    /* Nach jeder Zeile steht ein Zwischenraum derselben Hoehe - die
+       Flaeche teilt sich darum in doppelt so viele Baender wie Zeilen. */
+    var hoehe = h / (orders.length * 2);
+
+    orders.forEach(function (order, r) {
+      var anteile = [], summe = 0, i;
+      for (i = 0; i < order.length; i++) {
+        var f = ((i + r) % 3) + 1;             /* 1, 2 oder 3 Umlaeufe */
+        var a = order[i][1] * (1 + cfg.atem / 100 *
+                Math.sin(2 * Math.PI * f * t / cfg.loop + (i + r * 2) * 1.7));
+        anteile.push(a);
+        summe += a;
+      }
+      var x = 0, y = Math.round(r * 2 * hoehe);
+      for (i = 0; i < order.length; i++) {
+        var bw = anteile[i] / summe * w;
+        ctx.fillStyle = "rgba(255,255,255," + (order[i][0] / 100) + ")";
+        ctx.fillRect(Math.round(x), y, Math.ceil(bw) + 1, Math.ceil(hoehe) + 1);
+        x += bw;
+      }
+    });
+  }
+
+  /* Standbild: dasselbe Muster, nur gross genug fuer eine Folie. */
+  function stripePng() {
+    var cv = document.createElement("canvas");
+    cv.width = 1920;
+    cv.height = 1080;
+    zeichneAuf(cv.getContext("2d"), cv.width, cv.height, letzteZeit);
+    cv.toBlob(function (blob) { laden(blob, "sr4eu-stripes-still.png"); }, "image/png");
+  }
+  function stripeSize() {
+    if (!stCanvas) return;
+    var r = stCanvas.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    stCanvas.width = Math.max(1, Math.round(r.width * d));
+    stCanvas.height = Math.max(1, Math.round(r.height * d));
+  }
+
+  /* Die Regler, mit sichtbarem Wert daneben. */
+  function regler(host, defs, geaendert) {
+    if (!host) return;
+    host.innerHTML = defs.map(function (d) {
+      return '<label for="st-' + d.k + '">' + d.text +
+             '<span><output id="st-' + d.k + '-o"></output>' + (d.einheit || "") + '</span>' +
+             '<input id="st-' + d.k + '" type="range" min="' + d.min + '" max="' + d.max +
+             '" step="' + d.step + '" value="' + cfg[d.k] + '"></label>';
+    }).join("");
+    defs.forEach(function (d) {
+      var i = $("st-" + d.k), o = $("st-" + d.k + "-o");
+      o.value = cfg[d.k];
+      i.addEventListener("input", function () {
+        cfg[d.k] = parseFloat(i.value);
+        o.value = i.value;
+        geaendert(d.k);
+      });
+    });
+  }
+
+  if (stCanvas) {
+    stripeSize();
+    window.addEventListener("resize", stripeSize);
+    regler($("guide-stripe-controls"), [
+      { k: "zeilen", text: "Rows", min: 1, max: 20, step: 1 },
+      { k: "dichte", text: "Density", min: 1, max: 8, step: 1 },
+      { k: "loop", text: "Loop", min: 5, max: 40, step: 1, einheit: " s" },
+      { k: "atem", text: "Breath", min: 0, max: 40, step: 1, einheit: " %" },
+      { k: "toene", text: "Tones", min: 3, max: 5, step: 1 }
+    ], function (key) {
+      if (key === "zeilen" || key === "toene" || key === "dichte") wuerfeln();
+      var v = $("guide-stripe-video");
+      if (v && !v.disabled) v.textContent = "Download loop";
+    });
+    if ($("guide-stripe-roll")) $("guide-stripe-roll").addEventListener("click", wuerfeln);
+
+    var los = performance.now(), aufnahme = false;
+    (function frame(now) {
+      if (!aufnahme) stripeDraw(((now - los) / 1000) % cfg.loop);
+      requestAnimationFrame(frame);
+    })(los);
+    if ($("guide-stripe-png")) {
+      $("guide-stripe-png").addEventListener("click", stripePng);
+    }
+    if ($("guide-stripe-video")) {
+      $("guide-stripe-video").addEventListener("click", function () {
+        aufnahme = true;
+        aufnehmen(stCanvas, cfg.loop, "sr4eu-stripes-loop", stripeDraw, this,
+                  function () { aufnahme = false; los = performance.now(); });
+      });
+    }
+  }
+})();
+</script>

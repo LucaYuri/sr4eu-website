@@ -1,0 +1,1379 @@
+/* =========================================================================
+   SkillResilience4EU - Stylesheet
+   Aufbau: Schrift · Tokens · Basis · Hintergrund · Kopf · Fuss ·
+           Seitenraster · Titel · Karte · Textbloecke · Partnerlogos ·
+           Arbeitspakete · Fallstudien · Streifen · Institute ·
+           Einzelseiten · Breakpoints
+   ========================================================================= */
+
+/* --- Schrift --------------------------------------------------------------
+   Brand Guide: Space Grotesk traegt Titel, Logo und Labels (Bold, -2 %),
+   IBM Plex Sans den Lauftext (Medium, -1 %). Beide liegen lokal im Projekt.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* --- Tokens ------------------------------------------------------------- */
+:root {
+  /* Farbe: nur diese zwei Blautoene, dazu Weiss mit Deckkraft (Brand Guide) */
+  --bg: #00278f;
+  --deep: #00217d;
+  --ink: #ffffff;
+  --ink-muted: rgba(255, 255, 255, .64);
+  --ink-faint: rgba(255, 255, 255, .42);
+
+  /* Ratio shading texture: Weiss auf Blau mit 18 / 25 / 37 / 45 / 65 %
+     Deckkraft, die Breiten 37 / 28 / 19 / 12 / 4 % der Flaeche - heller
+     heisst schmaler. Die Reihenfolge der fuenf Baender ist zufaellig, der
+     hellste Anteil steht dabei immer aussen - links oder rechts. */
+  --tone-1: rgba(255, 255, 255, .18);
+  --tone-2: rgba(255, 255, 255, .25);
+  --tone-3: rgba(255, 255, 255, .37);
+  --tone-4: rgba(255, 255, 255, .45);
+  --tone-5: rgba(255, 255, 255, .65);
+
+  /* Flaechen sind immer Weiss mit Deckkraft, nie Volltonfarbe - so bleibt
+     der Shader darunter sichtbar. */
+  --line: rgba(255, 255, 255, .32);
+  --rule: rgba(255, 255, 255, .52);   /* Divider, Marker, Randleiste */
+  --rule-w: 4px;
+
+  --font: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --w-body: 500;
+  --w-bold: 700;
+  --ls-display: -.02em;   /* Space Grotesk, Titel */
+  --ls-body: -.01em;      /* IBM Plex Sans, Lauftext */
+
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --maxw: 1680px;
+
+  /* Raster: vier Spalten, auf der ganzen Seite dieselben. Mass und Luecke
+     kommen von den Arbeitspaketkarten - alles andere richtet sich danach.
+     --grid-cols faellt an den Breakpoints auf zwei und auf eine Spalte,
+     damit alle Raster gemeinsam umbrechen. */
+  --grid-cols: 4;
+  --grid-gap: clamp(1rem, 1.6vw, 1.75rem);
+
+  --fs-nav: clamp(.95rem, 1.05vw, 1.15rem);
+  /* Drei Grade, mehr gibt es nicht - so steht es im Brand Guide:
+
+     Hero Titel   der Satz im Titelbereich
+     Subtitle     jede Ueberschrift darunter und der Subtext dazu. Das
+                  Mass kommt von den Titeln der Arbeitspaketkarten und
+                  gilt ueberall: Abschnittstitel, Fallstudie, Institut,
+                  Person, Meldung, "News", "LinkedIn".
+     Bodytext     Lauftext, dazu Labels, Kuerzel und Links - fuer die
+                  gibt es keine Kleinschrift mehr. */
+  --fs-small: var(--fs-body);
+  --fs-body: clamp(1.15rem, 1.21vw, 1.38rem);
+  --fs-sub: clamp(1.8rem, 2.25vw, 2.6rem);
+  --fs-hero: clamp(2.1rem, 4.2vw, 4.6rem);
+
+  --section-gap: clamp(4rem, 9vh, 8.5rem);
+  --header-h: clamp(4.5rem, 7vw, 6.5rem);
+  --radius: 0px;
+  --ease: cubic-bezier(.2, .7, .3, 1);
+}
+
+/* --- Basis -------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* die Karte im Titel ragt bewusst ueber den rechten Rand hinaus */
+  overflow-x: clip;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--w-body);
+  letter-spacing: var(--ls-body);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p, ul, figure { margin: 0; }
+
+/* Titel, Logo, Zahlen und Labels stehen in Space Grotesk */
+h1, h2, h3, h4, .display {
+  font-family: var(--font);
+  font-weight: var(--w-bold);
+  letter-spacing: var(--ls-display);
+}
+
+/* Alles, was im Brand Guide als Titel, Label oder Auszeichnung gesetzt ist:
+   Space Grotesk. Der Lauftext darunter bleibt IBM Plex Sans. */
+.logo, .nav-link, .menu-toggle, .lede,
+.wp-no, .wp-title, .wp-lead, .case-no, .case-sector, .case-sector-sub,
+.case-regions, .case-insts, .doc-link, .download-heading, .tag,
+.partner-abbr, .partner-link, .footer-link, .institute-name, .person-name,
+.website-link {
+  font-family: var(--font);
+}
+.lede, .wp-title, .case-sector, .institute-name, .person-name,
+.download-heading, .section-title {
+  letter-spacing: var(--ls-display);
+}
+ul { padding: 0; list-style: none; }
+img, svg { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+::selection { background: #fff; color: var(--bg); }
+
+/* --- Hintergrund: WebGL-Lichtband --------------------------------------- */
+.ribbon-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  display: block;
+  background: var(--bg);
+}
+/* Dunkler Schleier, damit Text ueber dem Band sicher lesbar bleibt */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(0, 33, 125, .78) 0, rgba(0, 33, 125, .3) 22vh,
+                    rgba(0, 33, 125, .3) 78vh, rgba(0, 33, 125, .78) 100%);
+}
+
+/* --- Kopf / Navigation --------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding: 0 var(--gutter) clamp(.7rem, 1.3vw, 1.2rem);
+}
+
+/* Statt einer Box traegt der Kopf oben eine Linie - dieselbe wie zwischen
+   den Abschnitten: die fuenf Anteile, die langsam wechseln. */
+.header-bar {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+/* Die Linie sitzt direkt auf der Kopfzeile, ohne Luecke dazwischen. */
+.header-line {
+  position: relative;
+  height: var(--rule-w);
+}
+/* Unter der Linie liegt die Kopfzeile auf einer durchscheinenden Flaeche -
+   ohne Rundung, ohne Rahmen. So bleibt die Navigation lesbar, auch wenn
+   helle Streifen darunter durchscrollen. */
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: clamp(.5rem, .9vw, .8rem) clamp(.75rem, 1.4vw, 1.25rem);
+  background: var(--tone-1);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* Die Marke sitzt oben links und liegt vor der Kopfleiste. */
+.brand {
+  --logo-size: clamp(.95rem, 1.2vw, 1.3rem);
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: max-content;
+}
+.nav {
+  margin-left: auto;
+  display: flex;
+  gap: clamp(1.25rem, 2.6vw, 3.25rem);
+  align-items: center;
+}
+.nav-link {
+  font-size: var(--fs-nav);
+  font-weight: var(--w-bold);
+  position: relative;
+  padding-bottom: .2em;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 0;
+  height: 2px;
+  background: #fff;
+  transition: right .25s var(--ease);
+}
+.nav-link:hover::after,
+.nav-link.is-current::after { right: 0; }
+.nav-link--mobile { display: none; }
+
+.nav-jump {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+}
+
+.menu-toggle { display: none; }
+.menu-overlay { display: none; }
+
+/* --- Fuss ---------------------------------------------------------------- */
+/* Ueber dem Fuss steht derselbe Balken wie ueber dem Kopf - fuenf
+   Segmente der Marke, nicht mehr eine Haarlinie. */
+.site-footer {
+  margin-top: var(--section-gap);
+  padding: 0 var(--gutter) clamp(2rem, 4vw, 3rem);
+}
+.footer-line {
+  position: relative;
+  height: var(--rule-w);
+  max-width: var(--maxw);
+  margin: 0 auto clamp(2rem, 4vw, 3.5rem);
+}
+.footer-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-eu-logo { width: 169px; height: auto; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 1.5rem 2.25rem; }
+.footer-link { font-size: var(--fs-small); color: var(--ink-muted); }
+.footer-link:hover, .footer-link.is-current { color: var(--ink); }
+
+/* --- Seitenraster und Abschnitte ----------------------------------------- */
+.page { padding-top: var(--header-h); }
+
+.section {
+  position: relative;
+  width: 100%;
+  padding-inline: max(var(--gutter), (100% - var(--maxw)) / 2);
+  margin-bottom: var(--section-gap);
+}
+.section--flush { margin-bottom: clamp(3rem, 6vh, 5rem); }
+
+/* --- Das Raster: vier Spalten --------------------------------------------
+   Jeder Abschnitt liegt auf demselben Raster wie die Arbeitspakete: vier
+   gleich breite Spalten, dazwischen --grid-gap. Was schmaler ist als die
+   volle Breite, belegt ganze Spalten (span 1, 2 oder 3) - nichts steht
+   frei dazwischen. Die Breakpoints stehen gesammelt weiter unten.
+   -------------------------------------------------------------------- */
+.grid,
+.hero-grid,
+.home-goal,
+.wp-grid,
+.wp-detail-inner,
+.post-grid,
+.download-list,
+.institute-intro,
+.person {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+/* Wer wie viele Spalten belegt. Drei plus eins fuer Text mit Nebenspalte,
+   zwei plus zwei fuer zwei gleichwertige Haelften. */
+.hero-main        { grid-column: span 2; }
+.hero-side        { grid-column: span 2; }
+.home-goal > *    { grid-column: span 2; }
+.institute-intro-head { grid-column: span 1; }
+.institute-intro-text { grid-column: span 3; }
+.person-photo     { grid-column: span 1; }
+.person-body      { grid-column: span 3; }
+.wp-text          { grid-column: span 2; }
+.wp-detail .doc-list { grid-column: span 2; }
+.download-list .download-group { grid-column: span 2; }
+
+/* Trennlinie zwischen den Abschnitten - gleiche Breite wie die Kopfleiste.
+   Sie besteht aus denselben fuenf Anteilen wie die Streifenboxen und
+   wechselt langsam. */
+.rule-wide {
+  position: relative;
+  height: var(--rule-w);
+  margin: 0 max(var(--gutter), (100% - var(--maxw)) / 2) var(--section-gap);
+}
+/* Dieselbe Linie innerhalb einer Liste - dort ohne Aussenabstand. */
+.rule-wide--inline { margin: 0; }
+
+.section-title {
+  font-size: var(--fs-sub);
+  font-weight: var(--w-bold);
+  line-height: 1.1;
+  letter-spacing: var(--ls-display);
+  max-width: 22ch;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  text-wrap: balance;
+}
+.section-title--wide { max-width: 32ch; }
+/* Subtitle, Brand Guide: Space Grotesk Bold, Zeilenhoehe 155 %.
+   Traegt kleinere Bloecke - "LinkedIn" im Titelbereich, das Kuerzel auf
+   einer Institutsseite. */
+.subtitle {
+  font-family: var(--font);
+  font-size: var(--fs-sub);
+  font-weight: var(--w-bold);
+  line-height: 1.1;
+  letter-spacing: var(--ls-display);
+}
+
+/* --- Titelbereich (Hero) --------------------------------------------------
+   Die Marke steht jetzt oben links im Kopf. Im Titelbereich steht der
+   Satz, um den es geht, darunter der Abstract.                             */
+.hero {
+  display: flex;
+  padding-top: clamp(2rem, 7vh, 5rem);
+  padding-bottom: clamp(2.5rem, 8vh, 6rem);
+}
+
+/* Links der Satz und der Abstract, rechts die aktuellen Downloads und
+   der Weg zum Kontakt. */
+.hero-grid {
+  width: 100%;
+  align-items: stretch;
+}
+/* Die Breite des Textes regelt sein Mass in ch, nicht eine feste Zahl.
+   Die Knoepfe sitzen am unteren Rand der Spalte, damit sie mit der
+   Unterkante der Meldungen rechts auf einer Linie stehen. */
+.hero-main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 4vh, 2.75rem);
+}
+.hero-main .hero-actions { margin-top: auto; }
+/* Die rechte Spalte beginnt mit dem Titel "News" und braucht darum
+   keinen optischen Versatz mehr - so stehen beide Spalten oben wie unten
+   auf derselben Kante. */
+.hero-side {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  justify-items: start;
+  /* Ist die Spalte kuerzer als der Satz links, ruecken die Meldungen
+     nach unten - so schliessen beide Spalten auf derselben Kante ab. */
+  align-content: space-between;
+}
+.hero-head {
+  font-size: var(--fs-hero);
+  font-weight: var(--w-bold);
+  line-height: 1.04;
+  letter-spacing: var(--ls-display);
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+/* Startseite: Partnerlogos links, die Karte daneben. Die Texte zu Ziel und
+   Relevanz stehen darunter - sie liegen nicht mehr auf der Karte. */
+/* Die Logos und die Karte folgen bewusst nicht dem Seitenraster: die
+   Logoflaeche bleibt schmal, die Karte bekommt den Platz daneben. */
+.home-split {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
+  gap: clamp(2.5rem, 5vw, 6rem);
+  align-items: center;
+}
+@media (max-width: 991px) {
+  .home-split { grid-template-columns: minmax(0, 1fr); }
+}
+.home-map {
+  /* die hellere Fassung aus dem Brand Guide */
+  color: rgba(255, 255, 255, .38);
+  pointer-events: none;
+}
+/* Die Karte laeuft bis an den Bildschirmrand. Dafuer wird der rechte
+   Innenabstand des Abschnitts - Rand plus Markerspalte - als negativer
+   Aussenabstand wieder zurueckgenommen. Was ueberhaengt, schneidet das
+   overflow-x: clip auf html weg. */
+.section--map {
+  --pad-right: max(var(--gutter), calc((100vw - var(--maxw)) / 2));
+}
+@media (min-width: 1101px) {
+  .home-map { margin-right: calc(var(--pad-right) * -1); }
+}
+.home-map .map-svg { width: 100%; height: auto; }
+/* Die Karte selbst nimmt keine Maus an, ihre Institutslinks schon. */
+.home-map a { pointer-events: auto; }
+
+/* Zeigt man auf ein Logo, bleibt auf der Karte nur diese Hochschule
+   stehen - und umgekehrt. */
+/* Abgeblendet werden nur die Institutsmarker - die Laender selbst
+   bleiben stehen. Zwei Laender haengen an einem Link auf die Partner,
+   die duerfen davon nicht erfasst werden. */
+.home-map a[href^="/institutes/"],
+.home-partners .plogo { transition: opacity .25s var(--ease); }
+.home-map.is-picking a[href^="/institutes/"],
+.plogo-grid.is-picking .plogo { opacity: .22; }
+.home-map.is-picking a[href^="/institutes/"].is-pick,
+.plogo-grid.is-picking .plogo.is-pick { opacity: 1; }
+/* Der Trefferbereich selbst wird nie abgeblendet - er ist unsichtbar. */
+.home-map.is-picking a.map-hit { opacity: 1; }
+
+/* Partnerlogos auf der Startseite: zwei Spalten, zehn Partner, fuenf Zeilen */
+.home-partners .plogo-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Dieselbe Luecke wie zwischen den Fallstudien - waagerecht auf der
+     Mittelachse wie senkrecht zwischen den Zeilen. */
+  gap: clamp(.6rem, 1vw, 1rem);
+}
+.home-goal {
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+/* Die Wortmarke liegt als Inline-SVG im Projekt (static/img/sr4eu-logo.svg).
+   Ihre Groesse haengt an --logo-size - derselbe Baustein traegt das grosse
+   Logo im Titelbereich und das kleine im Kopf.                             */
+.logo {
+  display: block;
+  width: max-content;
+  font-size: var(--logo-size, 1rem);
+}
+.logo-mark {
+  position: relative;
+  display: block;
+  width: calc(var(--logo-size, 1rem) * 5.42);
+}
+.logo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+}
+
+/* Der Balken sitzt genau auf dem Platz des Rechtecks aus der SVG-Datei -
+   die Masse stehen als Prozent im Markup. sr4eu.js wuerfelt die Segmente.
+   Derselbe Balken traegt die Linie ueber dem Kopf: fuenf Segmente, Weiss
+   von 37 bis 100 %, im selben Takt gewuerfelt - das ist die Linie der
+   Marke, nicht die Ratio shading texture. */
+.logo-bar {
+  position: absolute;
+  display: flex;
+  gap: 0;
+}
+/* Dieselben Segmente als Linie ueber der Kopfzeile. */
+.logo-bar--line { inset: 0; }
+.logo-bar-segment {
+  flex-grow: 1;
+  background: #ffffff;
+  opacity: .5;
+  transition: flex-grow 1s ease-in-out, opacity .2s ease-in-out;
+}
+
+/* --- Karte ---------------------------------------------------------------- */
+.map-figure {
+  position: relative;
+  max-width: var(--maxw);
+  margin: 0 auto clamp(2rem, 5vh, 4rem);
+  padding: 0 var(--gutter);
+  color: rgba(255, 255, 255, .184);
+}
+.map-svg .country { transition: opacity 1.2s linear, fill-opacity .3s var(--ease); }
+/* Die Laender selbst reagieren nicht auf die Maus - nur die Marker und
+   ihre Kuerzel. Sonst loest schon das Ueberfahren der Flaeche aus. */
+.map-svg .country { pointer-events: none; }
+/* Die Karte ist die Ausnahme von der Unterstreichung - auch wenn ein
+   Kuerzel dort einmal .inst-link traegt. */
+.map-svg a { cursor: pointer; }
+.map-svg a, .map-svg .inst-link { text-decoration: none; }
+.map-svg .countries,
+.map-svg .white-path {
+  color: #fff;
+  opacity: 1;
+}
+/* Der gemeinsame Trefferbereich liegt ueber Marker und Kuerzel. */
+.map-hit { cursor: pointer; }
+
+/* --- Textbloecke ----------------------------------------------------------- */
+/* Subtext with Highlights, Brand Guide: der hervorgehobene Teil steht
+   voll in Weiss, der Rest tritt auf 60 % zurueck. */
+.hl { color: rgba(255, 255, 255, .6); }
+
+.lede {
+  font-size: var(--fs-sub);
+  font-weight: var(--w-bold);
+  line-height: 1.1;
+  letter-spacing: var(--ls-display);
+  max-width: 23ch;
+  text-wrap: pretty;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: clamp(2.5rem, 5vw, 6rem);
+  align-items: start;
+}
+.col-head {
+  font-size: var(--fs-sub);
+  font-weight: var(--w-bold);
+  line-height: 1.1;
+  letter-spacing: var(--ls-display);
+  margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
+  text-wrap: balance;
+}
+/* Unter dem Titel steht Lauftext - Bodytext, nicht der Subtitle-Grad. */
+.col-text {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  max-width: 62ch;
+}
+/* Lauftext steht immer voll in Weiss - abgeblendet wird nur, was ein
+   Label oder eine Auszeichnung ist. */
+.body-text {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  max-width: 62ch;
+  color: var(--ink);
+}
+.body-text + .body-text { margin-top: 1em; }
+
+/* Divider, Brand Guide: 104 px breit, 4 px stark, 52 % Weiss */
+.rule {
+  width: 104px;
+  max-width: 100%;
+  border-top: var(--rule-w) solid var(--rule);
+  margin-top: 14px;
+}
+.abstract-text { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.section-intro {
+  margin: -1.25rem 0 clamp(2rem, 4vw, 3.5rem);
+  max-width: 54ch;
+}
+
+/* --- Streifenboxen (Ratio shading texture) ----------------------------------
+   Brand Guide: Weiss auf Blau in 23 / 45 / 63 / 81 %, heller heisst schmaler.
+   Der Grundton 23 % liegt als Flaeche der Karte hinter dem Text, darauf
+   setzt sr4eu.js die schmalen Akzente an die Raender - bei jedem Wuerfeln
+   neu. So bleibt der Text immer auf dem dunklen Feld lesbar.                 */
+.stripes {
+  position: absolute;
+  inset: 0;
+  display: block;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.stripes > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  background: #fff;
+  opacity: 0;
+  /* Der Ton eines Streifens steht fest, nur sein Anteil waechst und
+     schrumpft - darum liegt die Bewegung auf Breite und Position. */
+  transition: left .9s var(--ease), width .9s var(--ease);
+}
+.stripes[data-stripes-mode="live"] > i {
+  transition: left 2.4s var(--ease), width 2.4s var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stripes > i, .logo-bar-segment { transition: none; }
+}
+
+/* --- Partnerlogos -----------------------------------------------------------
+   Ein Streifenband, darauf die weisse Platte. Sichtbar bleiben die Streifen
+   nur links und rechts davon - beim Hover werden sie neu gewuerfelt, der
+   Rand veraendert sich also dezent.                                          */
+.plogo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: clamp(1rem, 1.8vw, 2.25rem);
+}
+.plogo {
+  position: relative;
+  display: block;
+}
+/* Die weisse Platte gibt die Hoehe vor und sitzt knapper um das Logo -
+   weniger Weiss oben und unten. Die Streifen liegen dahinter und schauen
+   links und rechts hervor. */
+.plogo-plate {
+  position: relative;
+  z-index: 1;
+  /* Die Logos sind freigestellt (tools/logos-alpha.py), ihr weisser Grund
+     liegt als Alphakanal vor. Abgeblendet wird darum nur die Platte - die
+     Streifen scheinen durch sie hindurch, das Logo selbst steht in voller
+     Farbe darauf. */
+  margin-inline: 8%;
+  height: clamp(4.25rem, 6.5vw, 6rem);
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, .6);
+  padding: clamp(.5rem, 1vw, .9rem) clamp(.75rem, 1.4vw, 1.5rem);
+}
+/* Feste Obergrenze statt Prozent: in einem Raster loest max-height:100%
+   nicht auf, hochformatige Logos wuerden sonst ueber die Platte ragen. */
+.plogo-plate img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: clamp(3.25rem, 5vw, 4.25rem);
+  object-fit: contain;
+}
+
+/* --- Arbeitspakete -----------------------------------------------------------
+   Keine Linie, kein Pluszeichen: die ganze Karte ist der Schalter. Offen
+   zieht sie sich ueber die volle Breite des Rasters.                          */
+.wp-grid {
+  /* Das Raster der acht Karten ist das Mass fuer die ganze Seite -
+     Spalten und Luecke stehen darum in :root. */
+  /* Alle Karten gleich hoch: die Zeilen teilen sich die Hoehe zu gleichen
+     Teilen, die Karten fuellen ihre Zelle aus. */
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+/* Ist eine Karte offen, zieht sie die Hoehe - sonst wuerden alle Zeilen auf
+   deren Mass mitwachsen und das Raster klaffte auseinander. */
+.wp-grid:has(.wp.is-open) { grid-auto-rows: auto; }
+
+.wp {
+  position: relative;
+  /* Die Streifenbox deckt die ganze Karte ab: links das breite 23-%-Feld
+     als Textbett, nach rechts heller und schmaler bis zum 70-%-Strich. */
+  background: none;
+  /* seitlich etwas mehr Luft, damit der Text die hellen Randstreifen
+     der Streifenbox nicht kreuzt */
+  padding: clamp(1.13rem, 1.62vw, 1.8rem) clamp(1.35rem, 2.16vw, 2.48rem);
+  min-height: clamp(16rem, 22vw, 22rem);
+  display: flex;
+  flex-direction: column;
+}
+/* Offen bleibt der Grundton gleich hell, damit der Text lesbar bleibt;
+   den Zustand zeigt der 4-px-Strich der Brand-Divider am oberen Rand. */
+.wp.is-open {
+  grid-column: 1 / -1;
+  box-shadow: inset 0 var(--rule-w) 0 var(--rule);
+}
+.wp-face {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: .75rem;
+}
+/* unsichtbare Schaltflaeche ueber der ganzen Karte - im geoeffneten
+   Zustand nur noch ueber dem Kopfteil, damit der Text markierbar bleibt */
+.wp-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+.wp-no {
+  font-size: var(--fs-small);
+  font-weight: var(--w-bold);
+  letter-spacing: .04em;
+}
+.wp-title {
+  font-size: var(--fs-sub);
+  font-weight: var(--w-bold);
+  line-height: 1.04;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.wp-lead {
+  margin-top: auto;
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+/* In den Kacheln keine Unterstreichungen - der Link hebt sich beim
+   Darauffahren ueber die Farbe ab. Das Kuerzel ist die Ausnahme: ein
+   anklickbares Kuerzel ist immer unterstrichen. */
+.wp-lead a {
+  position: relative;
+  z-index: 3;
+  text-decoration: none;
+}
+.wp-lead a:hover { color: var(--ink); }
+.wp-lead .inst-link { text-decoration: underline; text-underline-offset: .2em; }
+.wp-detail .doc-link { text-decoration: none; }
+.wp-detail .doc-link:hover { text-decoration: underline; text-underline-offset: .22em; }
+
+/* Aufklappen: die Zeile waechst von 0fr auf 1fr, der Inhalt blendet auf */
+.wp-detail {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+  transition: grid-template-rows .5s var(--ease), opacity .35s var(--ease),
+              margin-top .5s var(--ease);
+}
+.is-morphing .wp-detail { transition: none; }
+.wp.is-open .wp-detail {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: clamp(1rem, 2vw, 1.75rem);
+}
+/* Die offene Karte steht auf allen vier Spalten: der Text auf zwei,
+   die Deliverables auf den beiden anderen. */
+.wp-detail-inner {
+  overflow: hidden;
+  min-height: 0;
+  row-gap: 1.5rem;
+}
+.wp-text { line-height: 1.6; max-width: 70ch; }
+.wp-detail .doc-list a { position: relative; z-index: 3; }
+
+/* --- Arbeitspaket im Dialog -----------------------------------------------
+   Eine Karte oeffnet ueber dem Raster, nicht darin: so bleibt alles an
+   seinem Platz. Das Feld traegt dieselbe Streifenflaeche wie die Karte,
+   nach der Regel fuer viel Text nur mit den drei schwaechsten Anteilen. */
+.wp-dialog {
+  width: min(100% - 2 * var(--gutter), 60rem);
+  max-height: min(86vh, 50rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  overflow: hidden;
+}
+.wp-dialog::backdrop {
+  background: rgba(0, 33, 125, .72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.wp-dialog-panel {
+  position: relative;
+  max-height: inherit;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1.5rem, 2.6vw, 2.75rem) clamp(1.5rem, 2.6vw, 2.75rem);
+  box-shadow: inset 0 var(--rule-w) 0 var(--rule);
+}
+.wp-dialog-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: .75rem;
+}
+/* Im Dialog steht der Lead direkt unter dem Titel, nicht am Fuss. */
+.wp-dialog-lead { margin-top: 0; }
+.wp-dialog-body { margin-top: clamp(1rem, 2vw, 1.75rem); }
+.wp-dialog-body .doc-list { margin-top: clamp(1rem, 2vw, 1.5rem); }
+/* Das Zeichen zum Schliessen: dasselbe Kreuz wie bei den Fallstudien,
+   nur schon gedreht. */
+.wp-dialog-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  width: 1.5em;
+  height: 1.5em;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.wp-dialog-close::before, .wp-dialog-close::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 2px;
+  background: currentColor;
+  transition: transform .3s var(--ease);
+}
+.wp-dialog-close::before { transform: rotate(45deg); }
+.wp-dialog-close::after { transform: rotate(-45deg); }
+.wp-dialog-close:hover::before { transform: rotate(135deg); }
+.wp-dialog-close:hover::after { transform: rotate(45deg); }
+
+@media (max-width: 620px) {
+  .wp-dialog { max-height: 92vh; }
+}
+
+/* --- Fallstudien --------------------------------------------------------------- */
+.case-list { display: grid; gap: var(--grid-gap); }
+.case { position: relative; }
+.case-head { font-size: inherit; font-weight: inherit; }
+
+.case-bar {
+  position: relative;
+  display: grid;
+  /* Dieselben vier Spalten wie im Seitenraster: Sektor, Regionen,
+     Institute, Zeichen. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--grid-gap);
+  width: 100%;
+  text-align: left;
+  /* seitlich Luft fuer die hellen Randstreifen der Streifenbox */
+  padding: clamp(.99rem, 1.8vw, 1.71rem) clamp(1.26rem, 2.34vw, 2.48rem);
+  background: none;
+  transition: box-shadow .3s var(--ease);
+}
+.case.is-open .case-bar { box-shadow: inset 0 var(--rule-w) 0 var(--rule); }
+/* Die Beschriftung liegt ueber der Streifenbox, nimmt aber keine Maus an -
+   sonst faengt sie die Klicks ab, die der Schaltflaeche gelten. */
+.case-bar > *:not(.stripes):not(.case-hit) {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+/* Unsichtbare Schaltflaeche ueber der ganzen Leiste - die Institutslinks
+   liegen darueber und bleiben anklickbar. */
+.case-bar > .case-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+.case-insts a { position: relative; z-index: 2; pointer-events: auto; }
+
+.case-no {
+  font-size: var(--fs-small);
+  font-weight: var(--w-bold);
+  grid-row: 1;
+  grid-column: 1;
+  align-self: start;
+}
+.case-sector {
+  grid-row: 2;
+  grid-column: 1;
+  align-self: end;
+  font-size: var(--fs-sub);
+  font-weight: var(--w-bold);
+  letter-spacing: -.015em;
+  line-height: 1.1;
+  margin-top: .35em;
+}
+.case-sector-sub {
+  display: block;
+  font-size: var(--fs-small);
+  font-weight: var(--w-body);
+  color: var(--ink-muted);
+  letter-spacing: 0;
+  margin-top: .3em;
+}
+.case-regions {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  /* Die Regionen enden unten auf derselben Linie wie der Sektor. */
+  align-self: end;
+  display: grid;
+  gap: .15em;
+  font-size: var(--fs-small);
+  font-weight: var(--w-bold);
+}
+.case-insts {
+  grid-row: 1 / span 2;
+  /* Die Kuerzel stehen rechts aussen, dicht neben dem Zeichen, und enden
+     unten auf derselben Linie wie der Sektor. */
+  grid-column: 3 / span 2;
+  align-self: end;
+  padding-right: calc(1em + var(--grid-gap));
+  display: grid;
+  gap: .15em;
+  justify-items: end;
+  font-size: var(--fs-small);
+  font-weight: var(--w-bold);
+  color: var(--ink-muted);
+}
+.case-sign {
+  grid-row: 1 / span 2;
+  grid-column: 4;
+  /* unten rechts, auf der Linie der uebrigen Angaben */
+  justify-self: end;
+  align-self: end;
+  position: relative;
+  width: 1em;
+  height: 1em;
+}
+.case-sign::before, .case-sign::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 2px;
+  background: currentColor;
+  transition: transform .3s var(--ease);
+}
+.case-sign::after { transform: rotate(90deg); }
+.case.is-open .case-sign::after { transform: rotate(0deg); }
+
+.case-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  background: var(--tone-1);
+  transition: grid-template-rows .5s var(--ease), opacity .35s var(--ease);
+}
+.case.is-open .case-detail { grid-template-rows: 1fr; opacity: 1; }
+/* Das Rasterelement selbst traegt keine Polsterung - sonst bleibt beim
+   Zuklappen deren Hoehe stehen und die Karte haengt. Die Polsterung sitzt
+   darum in einer eigenen Huelle darin. */
+.case-detail-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.case-detail-pad {
+  padding: clamp(1.13rem, 1.8vw, 1.8rem) clamp(1.26rem, 2.34vw, 2.48rem);
+}
+.case-text { line-height: 1.6; max-width: 80ch; }
+/* Regel: Ein Kuerzel, das anklickbar ist, ist unterstrichen - in der
+   Leiste einer Fallstudie, unter einem Arbeitspaket, in einer Meldung.
+   Nur auf der Karte nicht: dort traegt die Flaeche selbst den Hinweis,
+   eine Unterstreichung wuerde die Beschriftung zerschneiden. */
+.inst-link { text-decoration: underline; text-underline-offset: .2em; }
+.inst-link:hover { color: var(--ink); }
+
+/* --- Dokumentlisten -------------------------------------------------------------- */
+.doc-list { display: grid; gap: .5rem; align-content: start; }
+/* Im Titelbereich stehen die Dokumente auf einer Zeile: die Presentation,
+   daneben die beiden Legenden. Wird es eng, bricht die Zeile um. */
+.hero-side .doc-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem clamp(1rem, 1.8vw, 1.75rem);
+}
+.doc-link {
+  font-size: var(--fs-small);
+  font-weight: var(--w-bold);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+}
+.doc-link::before { content: "↓ "; }
+.doc-link:hover { color: var(--ink); text-decoration-thickness: 2px; }
+/* Nebenstehende Dokumente: dieselbe Zeile, nur abgeblendete Schrift. */
+.doc-link--muted { color: var(--ink-muted); }
+
+/* --- Partnerliste und Institutsseiten ---------------------------------------------- */
+.partner-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.partner-link {
+  display: block;
+  padding: clamp(.9rem, 1.4vw, 1.25rem) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-sub);
+  transition: padding-left .3s var(--ease);
+}
+.partner-link:hover { padding-left: .75rem; }
+.partner-abbr { font-weight: var(--w-bold); }
+
+.institute {
+  display: grid;
+  gap: clamp(2.5rem, 5vh, 5rem);
+}
+/* Kuerzel auf der ersten Spalte, der Text auf den drei uebrigen. */
+.institute-intro {
+  align-items: start;
+}
+.institute-name {
+  font-size: var(--fs-sub);
+  font-weight: var(--w-bold);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.institute-intro-text .text { line-height: 1.6; max-width: 62ch; }
+.website-link,
+.institute-intro-text .plain-link,
+.bio-link {
+  display: inline-block;
+  margin-top: .75rem;
+  font-weight: var(--w-bold);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.bio-link { margin-top: 0; }
+.website-link:hover,
+.institute-intro-text .plain-link:hover,
+.bio-link:hover { color: var(--ink); }
+/* Der Text kam aus Webflow durchgehend in <strong> - Lauftext steht hier
+   aber im Bodygrad, nicht fett. Fett bleibt, was wirklich auszeichnet. */
+.institute-intro-text .text,
+.bio { font-weight: var(--w-body); }
+.institute-intro-text .text strong,
+.bio strong { font-weight: inherit; }
+
+/* Portrait auf einer Spalte, die Biografie auf den drei uebrigen.
+   Getrennt wird mit der Linie der Marke, nicht mit einer Haarlinie. */
+.person {
+  align-items: start;
+  padding-top: clamp(1.5rem, 3vh, 3rem);
+  border-top: var(--rule-w) solid var(--rule);
+}
+/* Die Portraits sind freigestellt und liegen auf einer Streifenflaeche -
+   dieselbe Grammatik wie bei den Partnerlogos. */
+.person-photo {
+  position: relative;
+  align-self: start;
+}
+.portrait {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+}
+.person-name {
+  font-size: var(--fs-sub);
+  font-weight: var(--w-bold);
+  line-height: 1.1;
+  margin-bottom: .75rem;
+}
+.bio { line-height: 1.6; color: var(--ink); }
+
+/* --- Downloads, Diagramm, Impressum, Activities -------------------------------------- */
+/* Die Deliverables stehen zu zweit nebeneinander, jede Gruppe auf zwei
+   Spalten. Die Linie darueber laeuft darum genau ueber die Spalten. */
+.download-list { align-items: start; }
+.download-group {
+  padding: clamp(1.25rem, 2vw, 2rem) 0;
+  /* Die Trennlinie der Marke: 4 px, 52 % Weiss - dieselbe wie zwischen
+     den Abschnitten und ueber den Meldungen. */
+  border-top: var(--rule-w) solid var(--rule);
+  display: grid;
+  gap: .6rem;
+  max-width: 70ch;
+}
+.download-list .download-group { max-width: none; }
+.download-heading { font-size: var(--fs-sub); font-weight: var(--w-bold); line-height: 1.1; }
+/* Im Titelbereich steht die Meldung auf der Groesse des Lauftextes - den
+   Titel des Blocks traegt "News" darueber. */
+.download-heading--body { font-size: var(--fs-body); }
+/* Datum und Hochschule stehen ueber der Meldung. */
+.news-meta {
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  font-weight: var(--w-bold);
+  color: var(--ink-muted);
+}
+.news-meta .inst-link { color: inherit; }
+.news-meta .inst-link:hover { color: var(--ink); }
+.download-group .tag { font-size: var(--fs-small); color: var(--ink-muted); }
+
+.diagram-image { margin: 0 auto; background: var(--tone-1); }
+
+.legal-body { line-height: 1.7; max-width: 62ch; color: var(--ink); }
+
+/* --- Beitraege -------------------------------------------------------------
+   Kommen aus src/data/posts.json und sind aufgebaut wie die Arbeitspakete:
+   Streifenbox als Flaeche, Datum, Titel, Text.                              */
+/* Vier Beitraege pro Zeile - dasselbe Raster wie die Arbeitspakete. */
+.post-grid {
+  align-items: start;
+}
+.post {
+  position: relative;
+  padding: clamp(1.13rem, 1.62vw, 1.8rem) clamp(1.35rem, 2.16vw, 2.48rem);
+  display: flex;
+  flex-direction: column;
+}
+.post-face {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  flex: 1 1 auto;
+}
+.post-date {
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  font-weight: var(--w-bold);
+  color: var(--ink-muted);
+}
+.post-title {
+  font-size: var(--fs-sub);
+  font-weight: var(--w-bold);
+  line-height: 1.1;
+  letter-spacing: var(--ls-display);
+  text-wrap: balance;
+}
+.post-text { line-height: 1.6; }
+.post-by {
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
+  margin-top: -.35rem;
+}
+.post-figure {
+  display: block;
+  margin-bottom: .4rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.post-figure img { width: 100%; height: 100%; object-fit: cover; }
+/* Die ganze Kachel ist der Link, der Text bleibt markierbar. */
+.post-hit { position: absolute; inset: 0; z-index: 2; }
+.post { position: relative; }
+
+/* --- Die zwei neuesten Beitraege im Titelbereich ------------------------
+   Nur Datum und ein Satz, untereinander. Sie sollen den Blick nicht vom
+   Titel wegziehen.                                                        */
+/* Die beiden Bloecke der Nebenspalte sind gleich gebaut: Subtitle,
+   Linie, Inhalt. */
+.hero-news, .hero-feed { display: grid; gap: .6rem; align-content: start; }
+.post-mini-list {
+  display: grid;
+  border-top: var(--rule-w) solid var(--rule);
+}
+.post-mini {
+  display: grid;
+  gap: .15rem;
+  padding: .75rem 0;
+  border-bottom: var(--rule-w) solid var(--rule);
+  transition: padding-left .3s var(--ease);
+}
+.post-mini:hover { padding-left: .6rem; }
+.post-mini-date {
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  font-weight: var(--w-bold);
+  color: var(--ink-muted);
+}
+.post-mini-text {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+.post-link {
+  margin-top: auto;
+  padding-top: .75rem;
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  font-weight: var(--w-bold);
+}
+.post-link::after { content: " \2192"; }
+.post-link:hover { text-decoration: underline; text-underline-offset: .22em; }
+
+.section-more { margin-top: clamp(1rem, 2vw, 1.75rem); }
+/* Knopf in der Bildsprache der Marke: weisse Flaeche, blaue Schrift,
+   keine Rundung. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  padding: .85em 1.4em;
+  background: #fff;
+  color: var(--bg);
+  font-family: var(--font);
+  font-weight: var(--w-bold);
+  font-size: var(--fs-small);
+  transition: background .25s var(--ease), color .25s var(--ease);
+}
+.btn:hover { background: var(--tone-5); }
+/* Der Nebenweg steht abgeblendet, damit die beiden weissen Knoepfe fuehren */
+.btn--muted {
+  background: var(--tone-2);
+  color: var(--ink);
+}
+.btn--muted:hover { background: var(--tone-3); }
+
+/* Die Knoepfe stehen unter dem Satz in der linken Spalte: die beiden
+   Sprungziele links am Spaltenrand, der Kontakt rechts. */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: .6rem;
+}
+.hero-actions-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.download-group--flush { padding-top: 0; border-top: 0; }
+/* Unter "News" dieselbe Linie wie unter "LinkedIn" ueber den Meldungen. */
+.download-group--rule {
+  border-top: var(--rule-w) solid var(--rule);
+  padding: clamp(.75rem, 1.2vw, 1rem) 0 0;
+}
+.doc-link--plain::before { content: ""; }
+.doc-link--plain::after { content: " \2192"; }
+
+/* --- Breakpoints ------------------------------------------------------------------- */
+@media (max-width: 991px) {
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-left: auto;
+    font-size: var(--fs-nav);
+    font-weight: var(--w-bold);
+    z-index: 2;
+  }
+  .menu-toggle-bar {
+    width: 1.6rem;
+    height: 2px;
+    background: #fff;
+    box-shadow: 0 6px 0 #fff, 0 -6px 0 #fff;
+  }
+  body.menu-open .menu-toggle-bar { box-shadow: none; transform: rotate(45deg); }
+
+  .menu-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(0, 33, 125, .6);
+  }
+  .nav {
+    position: fixed;
+    inset: 0 0 auto auto;
+    width: min(22rem, 86vw);
+    height: 100dvh;
+    z-index: 38;
+    margin: 0;
+    padding: clamp(5rem, 14vh, 8rem) var(--gutter) 2rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    background: var(--deep);
+    transform: translateX(100%);
+    transition: transform .35s var(--ease);
+    overflow-y: auto;
+  }
+  body.menu-open .nav { transform: translateX(0); }
+  .nav-link { font-size: clamp(1.25rem, 4vw, 1.75rem); }
+  .nav-link--mobile { display: block; }
+
+  .hero {
+    min-height: auto;
+    padding-top: clamp(1rem, 4vh, 3rem);
+    padding-bottom: clamp(2rem, 6vh, 4rem);
+  }
+
+}
+
+/* Zwei Spalten: alle Raster brechen gemeinsam um, nicht jedes fuer sich. */
+@media (max-width: 1100px) {
+  :root { --grid-cols: 2; }
+
+  /* Was auf vier Spalten drei oder zwei belegt hat, nimmt jetzt die volle
+     Breite. Nebeneinander bleiben nur die Paare, die zu zweit lesbar sind. */
+  .hero-main, .hero-side,
+  .institute-intro-text, .person-body,
+  .wp-text, .wp-detail .doc-list,
+  .download-list .download-group { grid-column: 1 / -1; }
+  .home-goal > *,
+  .institute-intro-head, .person-photo { grid-column: span 1; }
+
+  /* Untereinander braucht es mehr Luft als nebeneinander - die Spalten
+     stehen weiter auf dem Raster, nur die Zeilen gehen auseinander. */
+  .hero-grid, .home-goal { row-gap: clamp(2rem, 5vw, 3.5rem); }
+
+  .case-bar {
+    grid-template-columns: minmax(0, 1fr) 2rem;
+    gap: .5rem 1rem;
+  }
+  .case-no { grid-column: 1; grid-row: 1; }
+  .case-sector { grid-column: 1; grid-row: 2; }
+  .case-regions { grid-column: 1; grid-row: 3; margin-top: .75rem; }
+  .case-insts { grid-column: 1; grid-row: 4; justify-items: start; grid-auto-flow: column; gap: .75rem; margin-top: .4rem; }
+  .case-sign { grid-column: 2; grid-row: 1 / span 4; align-self: start; }
+}
+
+/* Eine Spalte: alles steht untereinander. */
+@media (max-width: 620px) {
+  :root { --grid-cols: 1; }
+  /* Einspaltig waeren gleiche Hoehen nur leerer Raum. */
+  .wp-grid { grid-auto-rows: auto; }
+}
+
+@media (max-width: 560px) {
+  .wp { min-height: 0; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+
+/* --- Weicher Wechsel des Rasters (wo der Browser es kann) -------------------
+   Nicht nur die geoeffnete Karte wird gemorpht: sr4eu.js gibt jeder Karte
+   fuer die Dauer des Wechsels einen eigenen Namen. So waechst die offene
+   Karte auf die volle Breite und die uebrigen gleiten an ihren neuen Platz,
+   statt dort hinzuspringen. Die Klasse bindet alle Karten mit einer Regel. */
+.wp { view-transition-class: wp-card; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(.wp-card) {
+    animation-duration: .5s;
+    animation-timing-function: var(--ease);
+  }
+  ::view-transition-old(.wp-card),
+  ::view-transition-new(.wp-card) { animation-duration: .35s; }
+}

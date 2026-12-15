@@ -1,0 +1,12 @@
+# Build-Ausgabe (wird von build.py erzeugt, Vercel baut selbst)
+dist/
+
+# Vercel
+.vercel
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
