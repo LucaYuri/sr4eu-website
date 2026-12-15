@@ -292,6 +292,10 @@ def downloads_html(limit=None):
 
     Die Gruppen stehen im Raster der Seite: jede belegt zwei der vier
     Spalten, es stehen also zwei nebeneinander (siehe .download-list).
+
+    Keine Ueberschrift ueber der Gruppe: eine Zeile "WP 1 - Titel" ist
+    nur die Nummer plus der Titel noch einmal und liest sich wie
+    automatisch erzeugt. Die Dokumente sagen selbst, worum es geht.
     """
     out = []
     for wp in data("workpackages"):
@@ -301,10 +305,9 @@ def downloads_html(limit=None):
             break
         out.append(
             '<div class="download-group">'
-            '<p class="download-heading">WP %d &middot; %s</p>'
             '<p class="tag">WP lead: %s</p>'
             '%s</div>'
-            % (wp["no"], esc(wp["title"]), lead_html(wp), doc_list(wp["docs"])))
+            % (lead_html(wp), doc_list(wp["docs"])))
     return "".join(out)
 
 
