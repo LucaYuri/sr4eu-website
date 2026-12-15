@@ -203,6 +203,78 @@
 .guide-controls output { font-weight: var(--w-bold); color: var(--ink); }
 .guide-controls input { width: clamp(7rem, 12vw, 11rem); accent-color: #fff; }
 
+/* Die Formel: Band + Textur = Marke. Ein Abschnitt ueber den ganzen
+   Schirm - er behauptet etwas, er erklaert es nicht. Darum nur grosse
+   Schrift, zwei Flaechen und zwei Rechenzeichen. */
+.guide-formula {
+  min-height: 100vh;
+  display: grid;
+  align-content: center;
+  gap: clamp(1.5rem, 4vh, 3.5rem);
+  padding-block: clamp(3rem, 8vh, 6rem);
+}
+.formula-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+}
+/* Plus und Gleich: dieselbe Groesse, dieselbe Schrift wie eine Zeile
+   Titel - sie sind Teil des Satzes, nicht Dekoration. */
+.formula-op {
+  font-family: var(--font);
+  font-weight: var(--w-bold);
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  line-height: 1;
+  color: var(--ink);
+}
+.formula-term { display: grid; gap: clamp(.9rem, 2vh, 1.5rem); }
+/* Beide Seiten tragen dieselbe Flaeche: links laeuft der Shader darin,
+   rechts die Kachel. Gleiches Format, damit die Formel aufgeht. */
+.formula-art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--deep);
+  overflow: hidden;
+}
+.formula-art canvas { display: block; width: 100%; height: 100%; }
+.formula-name {
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  font-weight: var(--w-bold);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.formula-args { display: grid; gap: .45rem; }
+.formula-args p {
+  font-family: var(--font);
+  font-weight: var(--w-bold);
+  font-size: clamp(1.05rem, 1.5vw, 1.55rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+/* Das Ergebnis steht am groessten - es ist der Satz, auf den die
+   beiden Seiten hinauslaufen. */
+.formula-result {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+}
+.formula-claim {
+  font-family: var(--font);
+  font-weight: var(--w-bold);
+  font-size: clamp(1.5rem, 2.8vw, 2.9rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+/* Schmal stehen die Glieder untereinander - die Rechenzeichen bleiben
+   dazwischen, die Formel liest sich dann von oben nach unten. */
+@media (max-width: 760px) {
+  .guide-formula { min-height: 0; }
+  .formula-row, .formula-result { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Logos */
 .guide-logos {
   display: grid;
@@ -247,6 +319,7 @@
   <nav class="guide-toc" aria-label="Chapters">
     <a href="#colour">Colour</a>
     <a href="#type">Type</a>
+    <a href="#formula">Formula</a>
     <a href="#texture">Texture</a>
     <a href="#divider">Divider</a>
     <a href="#grid">Grid</a>
@@ -291,6 +364,36 @@
   <p class="body-text guide-note">Both faces are free. Get them from Google Fonts:
     <a href="https://fonts.google.com/specimen/Space+Grotesk" target="_blank" rel="noopener">Space Grotesk</a> and
     <a href="https://fonts.google.com/specimen/IBM+Plex+Sans" target="_blank" rel="noopener">IBM Plex Sans</a>.</p>
+</section>
+
+<div class="rule-wide"><span class="stripes" data-stripes="5" data-stripes-mode="live" aria-hidden="true"></span></div>
+
+<section class="section guide-section guide-formula" id="formula" data-section>
+  <h2 class="section-title">The whole thing in one line</h2>
+  <div class="formula-row">
+    <div class="formula-term">
+      <div class="formula-art"><canvas id="guide-formula-ribbon" aria-label="Ribbon shader"></canvas></div>
+      <p class="formula-name">The ribbon</p>
+      <div class="formula-args">
+        <p>No two loads take the same route.</p>
+        <p>It moves by itself, and it stays quiet.</p>
+      </div>
+    </div>
+    <div class="formula-op" aria-hidden="true">+</div>
+    <div class="formula-term">
+      <div class="formula-art"><span class="stripes" data-stripes="5" data-stripes-mode="live" aria-hidden="true"></span></div>
+      <p class="formula-name">Five tones</p>
+      <div class="formula-args">
+        <p>Five shares, one surface, no gaps.</p>
+        <p>Lighter means narrower. Every time.</p>
+      </div>
+    </div>
+  </div>
+  <div class="formula-op" aria-hidden="true">=</div>
+  <div class="formula-result">
+    <p class="formula-claim">Recognised before a word is read.</p>
+    <p class="formula-claim">A system that rolls, never a template.</p>
+  </div>
 </section>
 
 <div class="rule-wide"><span class="stripes" data-stripes="5" data-stripes-mode="live" aria-hidden="true"></span></div>
@@ -642,6 +745,19 @@
       }, this, function () { if (rb && rb.start) rb.start(); });
     });
   }
+
+  /* Dasselbe Band in der Formel. Es laeuft nur mit, ohne Regler und
+     ohne Knoepfe - dort steht es als Behauptung, nicht als Werkzeug. */
+  window.addEventListener("load", function () {
+    var c = $("guide-formula-ribbon");
+    if (!window.RibbonBG || !c) return;
+    window.RibbonBG.init(c, {
+      background: "#00217d", speed: 0.23, width: 0.97, intensity: 0.39,
+      tones: 0.67, highlights: 1.26, wisps: 1.08, waves: 1.19, twitch: 0.89,
+      fibers: 0.79, texture: 0.28, drift: 0.29, mouse: 0, radius: 0.32,
+      seed: 1 + Math.floor(Math.random() * 999)
+    });
+  });
 
   /* --- Streifenshader --------------------------------------------------
      Die Ratio shading texture in Bewegung: jeder Anteil atmet um seinen
