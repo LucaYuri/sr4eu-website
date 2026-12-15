@@ -256,23 +256,20 @@
 }
 /* Das Ergebnis steht am groessten - es ist der Satz, auf den die
    beiden Seiten hinauslaufen. */
-.formula-result {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3vw, 3rem);
-}
 .formula-claim {
+  max-width: 22ch;
+  margin-inline: auto;
   font-family: var(--font);
   font-weight: var(--w-bold);
-  font-size: clamp(1.5rem, 2.8vw, 2.9rem);
-  line-height: 1.08;
+  font-size: clamp(1.6rem, 3.4vw, 3.6rem);
+  line-height: 1.06;
   text-wrap: balance;
 }
 /* Schmal stehen die Glieder untereinander - die Rechenzeichen bleiben
    dazwischen, die Formel liest sich dann von oben nach unten. */
 @media (max-width: 760px) {
   .guide-formula { min-height: 0; }
-  .formula-row, .formula-result { grid-template-columns: minmax(0, 1fr); }
+  .formula-row { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Logos */
@@ -375,8 +372,7 @@
       <div class="formula-art"><canvas id="guide-formula-ribbon" aria-label="Ribbon shader"></canvas></div>
       <p class="formula-name">The ribbon</p>
       <div class="formula-args">
-        <p>Dynamic, like labour markets in transition.</p>
-        <p>Never the same route twice.</p>
+        <p>Change, ecological transformation, confidence.</p>
       </div>
     </div>
     <div class="formula-op" aria-hidden="true">+</div>
@@ -384,15 +380,13 @@
       <div class="formula-art"><span class="stripes" data-stripes="5" data-stripes-mode="live" aria-hidden="true"></span></div>
       <p class="formula-name">Five tones</p>
       <div class="formula-args">
-        <p>Five bands, one complete surface.</p>
-        <p>The shares shift, the whole holds.</p>
+        <p>A strategic and systematic approach.</p>
       </div>
     </div>
   </div>
   <div class="formula-op" aria-hidden="true">=</div>
   <div class="formula-result">
-    <p class="formula-claim">Transition you can see.</p>
-    <p class="formula-claim">Resilience you can recognise.</p>
+    <p class="formula-claim">Stable structures enable adaptation and resilience.</p>
   </div>
 </section>
 
